@@ -9,6 +9,7 @@ import TraceTimeline from '@/components/ui/TraceTimeline.vue'
 import ProductTile from '@/components/home/ProductTile.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCart } from '@/stores/useCart'
+import { useEntrepreneurs } from '@/composables/useEntrepreneurs'
 import { useToast } from '@/stores/useToast'
 import { PRODUCTS, productById } from '@/data/products'
 import { detailsOf } from '@/data/details'
@@ -21,6 +22,8 @@ const { t, tx, price, num, pct, locale } = useLocalized()
 const route = useRoute()
 const { add, available, qtyOf } = useCart()
 const { show } = useToast()
+const { ofProduct } = useEntrepreneurs()
+const maker = computed(() => (product.value ? ofProduct(product.value.id) : undefined))
 
 const product = computed(() => productById(String(route.params.id)))
 const details = computed(() => (product.value ? detailsOf(product.value.id) : undefined))
@@ -170,7 +173,13 @@ function buy() {
           <h2 class="block-title">{{ t('product.details') }}</h2>
           <dl class="dl">
             <div><dt>{{ t('product.dimensions') }}</dt><dd>{{ tx(details.dimensions) }}</dd></div>
-            <div><dt>{{ t('product.maker') }}</dt><dd>{{ tx(details.maker) }}</dd></div>
+            <div>
+              <dt>{{ t('product.maker') }}</dt>
+              <dd>
+                <RouterLink v-if="maker" :to="`/${locale}/entrepreneurs/${maker.key}`">{{ tx(maker.name) }}</RouterLink>
+                <template v-else>{{ tx(details.maker) }}</template>
+              </dd>
+            </div>
             <div>
               <dt>{{ t('product.strategy') }}</dt>
               <dd>

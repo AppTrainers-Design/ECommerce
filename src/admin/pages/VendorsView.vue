@@ -3,11 +3,11 @@ import { computed } from 'vue'
 import AdminPage from '../AdminPage.vue'
 import StatusChip from '../StatusChip.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { useAdmin, useVendors, VENDOR_APPS } from '@/stores/useAdmin'
+import { useAdmin, useVendors } from '@/stores/useAdmin'
 
 const { t, tx, date, num } = useLocalized()
 const { role, can } = useAdmin()
-const { vendorStatus, decide } = useVendors()
+const { statusOf, decide, allApps } = useVendors()
 const manage = computed(() => can('vendors.manage'))
 const tone = (s: string) => (s === 'approved' ? 'ready' : s === 'declined' ? 'off' : 'new')
 </script>
@@ -15,16 +15,18 @@ const tone = (s: string) => (s === 'approved' ? 'ready' : s === 'declined' ? 'of
 <template>
   <AdminPage :title="t('admin.nav.vendors')" :lede="t('admin.vendors.lede')">
     <ul class="list">
-      <li v-for="v in VENDOR_APPS" :key="v.key" class="vendor">
+      <li v-for="v in allApps" :key="v.key" class="vendor">
         <div class="min-w-0">
           <h2 class="v-name">{{ tx(v.name) }}</h2>
+          <p v-if="v.founder" class="v-meta">{{ v.founder }} · <span dir="ltr">{{ v.phone }}</span> · <span dir="ltr">{{ v.key }}</span></p>
+          <p v-if="v.about" class="v-meta">{{ v.about }}</p>
           <p class="v-meta">
             {{ t('admin.vendors.craft') }}: {{ tx(v.craft) }} · {{ t('admin.vendors.products') }}: {{ num(v.products) }} ·
             {{ t('admin.vendors.applied') }}: {{ date(v.applied, { day: 'numeric', month: 'short', year: 'numeric' }) }}
           </p>
         </div>
-        <StatusChip :tone="tone(vendorStatus[v.key])" :label="t(`admin.vendors.${vendorStatus[v.key]}`)" />
-        <div v-if="manage && role && vendorStatus[v.key] === 'pending'" class="acts">
+        <StatusChip :tone="tone(statusOf(v.key))" :label="t(`admin.vendors.${statusOf(v.key)}`)" />
+        <div v-if="manage && role && statusOf(v.key) === 'pending'" class="acts">
           <button type="button" class="btn-line h-10" @click="decide(v.key, 'approved', role)">{{ t('admin.vendors.approve') }}</button>
           <button type="button" class="decline" @click="decide(v.key, 'declined', role)">{{ t('admin.vendors.decline') }}</button>
         </div>

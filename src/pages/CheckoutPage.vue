@@ -9,18 +9,21 @@ import { useCart } from '@/stores/useCart'
 import { useOrders, type Order } from '@/stores/useRequests'
 import { productById } from '@/data/products'
 import { AREAS, DELIVERY_FEE, detailsOf } from '@/data/details'
+import { useAccount } from '@/stores/useAccount'
 
 const { t, tx, price, locale } = useLocalized()
 const router = useRouter()
 const cart = useCart()
 const { place } = useOrders()
 
+const { signedIn, profile } = useAccount()
+const me = signedIn.value ? profile.value : undefined
 const form = reactive({
-  name: '',
-  phone: '',
-  email: '',
+  name: me?.name ?? '',
+  phone: me?.phone ?? '',
+  email: me?.email ?? '',
   fulfilment: 'pickup' as Order['fulfilment'],
-  area: 0,
+  area: me?.area ?? 0,
   address: '',
   payment: 'card' as Order['payment'],
 })

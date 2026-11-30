@@ -7,6 +7,7 @@ import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCollections, type CollectionRequest } from '@/stores/useRequests'
 import { AREAS } from '@/data/details'
+import { useAccount } from '@/stores/useAccount'
 import { MATERIAL_ORDER, type MaterialKey } from '@/data/materials'
 
 const { t, tx, locale } = useLocalized()
@@ -21,16 +22,18 @@ const QTY: { key: CollectionRequest['quantity']; label: string }[] = [
 ]
 const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
 
+const { signedIn, profile } = useAccount()
+const me = signedIn.value ? profile.value : undefined
 const form = reactive({
   kind: 'household' as CollectionRequest['kind'],
   materials: [] as MaterialKey[],
   quantity: 'small' as CollectionRequest['quantity'],
   description: '',
-  area: 0,
+  area: me?.area ?? 0,
   date: '',
   window: 'morning' as CollectionRequest['window'],
-  name: '',
-  phone: '',
+  name: me?.name ?? '',
+  phone: me?.phone ?? '',
 })
 const errors = reactive<Record<string, string>>({})
 const root = ref<HTMLFormElement | null>(null)

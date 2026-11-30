@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Menu, Search, ShoppingBag, X } from 'lucide-vue-next'
+import { Menu, Search, ShoppingBag, UserRound, X } from 'lucide-vue-next'
 import BrandMark from './BrandMark.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCart } from '@/stores/useCart'
@@ -64,6 +64,9 @@ watch(
         </RouterLink>
         <RouterLink :to="switchTarget" class="tool lang" :lang="otherLocale" :aria-label="t('lang.switchName')">
           {{ t('lang.switch') }}
+        </RouterLink>
+        <RouterLink :to="to('account')" class="tool" :aria-label="t('nav.account')">
+          <UserRound class="size-[22px]" aria-hidden="true" />
         </RouterLink>
         <RouterLink :to="to('cart')" class="tool relative" :aria-label="t('a11y.cart', { n: count })">
           <ShoppingBag class="size-[22px]" aria-hidden="true" />

@@ -71,7 +71,15 @@ approvals, integrations (Collection App, RT-CMS, payment gateway, email/SMS) wit
 test calls showing request and response, users and the permission matrix, and the audit
 log. Everything the panel changes shows on the public site at once (same browser).
 
-Next: entrepreneurs and the customer account.
+**Step 5 — circular entrepreneurs and the customer account (current):**
+
+- `#/ar/entrepreneurs`: profiles of incubated projects, the incubation programme, and an
+  application form. An application lands in the admin panel's vendor queue; once the
+  operator approves it, the project appears on the public page with its own profile.
+  Product pages link a vendor's pieces to its profile.
+- `#/ar/account`: phone sign-in with a one-time code (demo code `270419`), then the
+  visitor's purchases, collection requests, registrations and bookings, a personal impact
+  summary, and saved details that pre-fill checkout and collection forms.
 
 ## How it is put together
 

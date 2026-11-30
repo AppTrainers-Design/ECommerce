@@ -1,7 +1,9 @@
 import { computed } from 'vue'
 import { persisted } from './persist'
 import { useAudit } from './useAudit'
-import { useBookings, useCollections, useOrders, type Booking, type CollectionRequest, type Order } from './useRequests'
+import { makeRef, useBookings, useCollections, useOrders, type Booking, type CollectionRequest, type Order } from './useRequests'
+import type { MaterialKey } from '@/data/materials'
+import type { CategoryKey } from '@/data/categories'
 import type { L10n } from '@/composables/useLocalized'
 
 /* ---------------- roles and permissions (RFP Annex 1-A) ---------------- */
@@ -111,6 +113,13 @@ export interface VendorApp {
   craft: L10n
   applied: string
   products: number
+  /** filled in by applications sent from the public Circular Entrepreneurs page */
+  founder?: string
+  phone?: string
+  category?: CategoryKey
+  materials?: MaterialKey[]
+  stage?: 'idea' | 'started' | 'selling'
+  about?: string
 }
 
 export const VENDOR_APPS: VendorApp[] = [
@@ -125,14 +134,26 @@ const vendorStatus = persisted<Record<string, 'pending' | 'approved' | 'declined
   rimal: 'pending',
 })
 
+const submitted = persisted<VendorApp[]>('vendor-apps', [])
+const allApps = computed(() => [...VENDOR_APPS, ...submitted.value])
+
 export function useVendors() {
   const { log } = useAudit()
+  const statusOf = (key: string) => vendorStatus.value[key] ?? 'pending'
   function decide(key: string, status: 'approved' | 'declined', by: Role) {
     vendorStatus.value[key] = status
-    const app = VENDOR_APPS.find((v) => v.key === key)
+    const app = allApps.value.find((v) => v.key === key)
     log(by, status === 'approved' ? 'vendorApprove' : 'vendorDecline', app?.name.ar ?? key)
   }
-  return { vendorStatus, decide }
+  /** A project applies from the public site; it waits for approval in the admin panel. */
+  function apply(app: Omit<VendorApp, 'key' | 'applied' | 'products'>) {
+    const ref = makeRef('ENT', 21 + submitted.value.length)
+    submitted.value.push({ ...app, key: ref, applied: new Date().toISOString().slice(0, 10), products: 0 })
+    vendorStatus.value[ref] = 'pending'
+    log('public', 'vendorApplied', ref, app.name.ar)
+    return ref
+  }
+  return { vendorStatus, statusOf, decide, apply, allApps }
 }
 
 /* ---------------- integrations ---------------- */

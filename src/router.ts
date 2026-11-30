@@ -46,6 +46,9 @@ export const router = createRouter({
     { path: `${L}/training`, name: 'training', component: () => import('@/pages/TrainingPage.vue') },
     { path: `${L}/faq`, name: 'faq', component: () => import('@/pages/FaqPage.vue') },
     { path: `${L}/contact`, name: 'contact', component: () => import('@/pages/ContactPage.vue') },
+    { path: `${L}/entrepreneurs`, name: 'entrepreneurs', component: () => import('@/pages/EntrepreneursPage.vue') },
+    { path: `${L}/entrepreneurs/:key`, name: 'entrepreneur', component: () => import('@/pages/EntrepreneurPage.vue'), meta: { title: 'nav.entrepreneurs' } },
+    { path: `${L}/account`, name: 'account', component: () => import('@/pages/AccountPage.vue') },
     { path: `${L}/collection-points`, redirect: (to) => ({ path: `/${String(to.params.locale)}/facilities`, hash: '#sccp' }) },
     // role-based administration
     { path: `${L}/admin/login`, name: 'admin-login', component: () => import('@/admin/AdminLogin.vue'), meta: { admin: true, title: 'admin.login.title' } },
