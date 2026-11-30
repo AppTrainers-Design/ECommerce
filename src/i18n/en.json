@@ -1266,5 +1266,28 @@
     "registered": "You are registered, number {ref}.",
     "bookingReceived": "We received booking request {ref}.",
     "bookingDecided": "Booking request {ref}: {status}."
+  },
+  "header": {
+    "centre": "The Centre",
+    "services": "Services",
+    "learn": "Learn and follow",
+    "allPieces": "All pieces",
+    "departments": "Departments",
+    "cta": "Request a pickup",
+    "searchSite": "Search the site",
+    "d": {
+      "about": "Mission, partners and how we work",
+      "workshops": "Seven workshops for seven material families",
+      "facilities": "Halls, lab, showroom and collection points",
+      "impact": "Verified indicators and piece tracing",
+      "contact": "Address, opening hours and enquiries",
+      "market": "One-of-a-kind pieces and limited batches",
+      "entrepreneurs": "Projects working from the Centre",
+      "track": "Status of an order or collection",
+      "donate": "We collect your materials from your door",
+      "training": "Courses, exhibitions and repair days",
+      "booking": "The training hall and innovation lab",
+      "innovation": "Incubation and open calls"
+    }
   }
 }
