@@ -18,17 +18,17 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'footer.colCentre',
     links: [
-      { label: 'about', section: 'about' },
-      { label: 'workshops', section: 'workshops' },
-      { label: 'facilities', section: 'facilities' },
-      { label: 'circular', section: 'circular' },
-      { label: 'media', section: 'media' },
+      { label: 'about', route: 'about' },
+      { label: 'workshops', route: 'workshops' },
+      { label: 'facilities', route: 'facilities' },
+      { label: 'circular', route: 'circular' },
+      { label: 'media', route: 'media' },
     ],
   },
   {
     title: 'footer.colMarket',
     links: [
-      { label: 'market', section: 'market' },
+      { label: 'market', route: 'market' },
       { label: 'entrepreneurs', route: 'entrepreneurs' },
       { label: 'cart', route: 'cart' },
       { label: 'account', route: 'account' },

@@ -3,26 +3,15 @@ import { computed, onMounted, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { useSectionLink } from '@/composables/useSectionLink'
 import { useActiveWorkshop } from '@/composables/useActiveWorkshop'
-import { WORKSHOPS, type WorkshopKey } from '@/data/workshops'
+import { WORKSHOPS, WORKSHOP_STRATA, type WorkshopKey } from '@/data/workshops'
 
-const { t, tx } = useLocalized()
-const { href, go } = useSectionLink()
+const { t, tx, locale } = useLocalized()
 const { active } = useActiveWorkshop()
 
 const COAST = 'images/coast-boat-dusk.webp'
 
-/** Seven poured strata, light sand on top to deep sea below. Every layer prints its own name. */
-const RAMP = [
-  { bg: 'var(--color-sand-150)', ink: 'var(--color-sea-900)' },
-  { bg: 'var(--color-sand-400)', ink: 'var(--color-sea-900)' },
-  { bg: 'var(--color-ochre-500)', ink: 'var(--color-sea-900)' },
-  { bg: 'var(--color-lagoon-200)', ink: 'var(--color-sea-900)' },
-  { bg: 'var(--color-lagoon-600)', ink: '#FFFFFF' },
-  { bg: 'var(--color-sea-800)', ink: '#FFFFFF' },
-  { bg: 'var(--color-sea-950)', ink: '#FFFFFF' },
-]
+const RAMP = WORKSHOP_STRATA
 
 // Tap or click pins a layer; a mouse hover or keyboard focus previews one.
 const pinned = ref<WorkshopKey | null>(null)
@@ -39,9 +28,8 @@ function onPointerEnter(e: PointerEvent, key: WorkshopKey) {
 function onFocus(e: FocusEvent, key: WorkshopKey) {
   if ((e.target as HTMLElement).matches(':focus-visible')) previewed.value = key
 }
-function visit(e: MouseEvent) {
+function visit() {
   if (shown.value) active.value = shown.value.key
-  go(e, 'workshops')
 }
 
 onMounted(() => {
@@ -95,10 +83,10 @@ onMounted(() => {
       <template v-if="shown">
         <p class="chip-name">{{ tx(shown.name) }}</p>
         <p class="chip-text">{{ t('centre.makes', { list: tx(shown.makes) }) }}</p>
-        <a :href="href('workshops')" class="chip-link" @click="visit">
+        <RouterLink :to="{ path: `/${locale}/workshops`, hash: `#ws-${shown.key}` }" class="chip-link" @click="visit">
           {{ t('centre.visit') }}
           <ArrowRight class="size-4 rtl:-scale-x-100" aria-hidden="true" />
-        </a>
+        </RouterLink>
       </template>
       <template v-else>
         <p class="chip-name">{{ t('centre.chipPlace') }}</p>

@@ -3,8 +3,17 @@ import { computed, ref } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { SECTION_OFFSET } from '@/composables/useSectionLink'
+import { SECTION_OFFSET, scrollToSection } from '@/composables/useSectionLink'
 import { FACILITIES, type FacilityKey } from '@/data/facilities'
+import { WORKSHOP_STRATA } from '@/data/workshops'
+
+interface Props {
+  /** home page: names and facts only, with a link to the Facilities page */
+  compact?: boolean
+  /** the Facilities page has its own page title */
+  showHead?: boolean
+}
+withDefaults(defineProps<Props>(), { compact: false, showHead: true })
 
 const { t, tx, locale, isAr } = useLocalized()
 
@@ -26,15 +35,7 @@ const ZONES: Partial<Record<FacilityKey, Box>> = {
 const ENTRANCE: Box = { x: 386, y: 314, w: 192, h: 104 }
 
 /** The seven workshop bays inside the hall, filled with the hero's strata colours when lit. */
-const BAY_FILLS = [
-  'var(--color-sand-150)',
-  'var(--color-sand-400)',
-  'var(--color-ochre-500)',
-  'var(--color-lagoon-200)',
-  'var(--color-lagoon-600)',
-  'var(--color-sea-800)',
-  'var(--color-sea-950)',
-]
+const BAY_FILLS = WORKSHOP_STRATA.map((s) => s.bg)
 const BAYS: Box[] = [
   ...[0, 1, 2, 3].map((i) => ({ x: 36 + i * 83, y: 84, w: 75, h: 82 })),
   ...[0, 1, 2].map((i) => ({ x: 36 + i * (102.67 + 8), y: 174, w: 102.67, h: 80 })),
@@ -72,17 +73,17 @@ function pick(key: FacilityKey) {
 <template>
   <section id="facilities" class="facilities" aria-labelledby="fac-title">
     <WaveEdge :variant="2" class="section-edge text-paper" />
-    <div class="container-page py-20 lg:py-24">
-      <div class="max-w-[60ch]">
+    <div class="container-page" :class="showHead ? 'py-20 lg:py-24' : 'pb-20 lg:pb-24'">
+      <div v-if="showHead" class="max-w-[60ch]">
         <h2 id="fac-title" class="section-title">{{ t('facilities.title') }}</h2>
         <p class="mt-3 text-[16.5px] leading-8 text-sea-800/85">{{ t('facilities.lede') }}</p>
       </div>
 
-      <div class="fac-grid">
+      <div class="fac-grid" :class="{ 'mt-11': showHead }">
         <figure class="plan-wrap">
           <svg viewBox="0 0 600 440" class="plan" role="img" :aria-label="t('facilities.planAria')">
             <rect x="8" y="8" width="584" height="424" rx="18" class="shell" />
-            <!-- the opening in the outer wall at the entrance -->
+  
             <rect x="452" y="424" width="60" height="16" class="door" />
 
             <g
@@ -141,7 +142,7 @@ function pick(key: FacilityKey) {
                   <span class="fac-n" aria-hidden="true">{{ f.n }}</span>
                   {{ tx(f.name) }}
                 </h3>
-                <p class="fac-desc">{{ tx(f.desc) }}</p>
+                <p v-if="!compact" class="fac-desc">{{ tx(f.desc) }}</p>
                 <ul class="fac-facts">
                   <li v-for="fact in f.facts" :key="fact.en">{{ tx(fact) }}</li>
                   <li v-if="f.key === 'sccp'">{{ t('facilities.offsite') }}</li>
@@ -152,10 +153,14 @@ function pick(key: FacilityKey) {
             </li>
           </ul>
 
-          <RouterLink :to="`/${locale}/booking`" class="more-link">
-            {{ t('facilities.book') }}
+          <RouterLink v-if="compact" :to="`/${locale}/facilities`" class="more-link">
+            {{ t('facilities.more') }}
             <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
           </RouterLink>
+          <a v-else href="#booking" class="more-link" @click.prevent="scrollToSection('booking')">
+            {{ t('facilities.book') }}
+            <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>
@@ -181,7 +186,6 @@ function pick(key: FacilityKey) {
 }
 
 .fac-grid {
-  margin-top: 44px;
   display: grid;
   gap: 40px;
 }

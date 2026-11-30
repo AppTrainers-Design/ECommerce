@@ -13,7 +13,7 @@ const query = ref('')
 
 function submit() {
   const q = query.value.trim()
-  router.push(q ? { path: `/${locale.value}/search`, query: { q } } : `/${locale.value}/market`)
+  router.push(q ? { path: `/${locale.value}/market`, query: { q } } : `/${locale.value}/market`)
 }
 </script>
 

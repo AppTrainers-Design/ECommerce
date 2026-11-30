@@ -1,44 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-vue-next'
+import { ArrowRight } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
+import PhotoGallery from '@/components/ui/PhotoGallery.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { NEWS, type NewsItem } from '@/data/news'
-import { FILMS, PHOTOS } from '@/data/media'
+import { PHOTOS } from '@/data/media'
 
-const { t, tx, date, locale, isAr } = useLocalized()
+const { t, tx, date, locale } = useLocalized()
 
-const [lead, ...rest] = NEWS
-const link = (n: NewsItem) => `/${locale.value}/news/${n.id}`
+const [lead, ...others] = NEWS
+const rest = others.slice(0, 3)
+const link = (n: NewsItem) => `/${locale.value}/media/${n.id}`
 const longDate = (iso: string) => date(iso, { day: 'numeric', month: 'long', year: 'numeric' })
-
-// Films play in place: the poster is swapped for the player on request.
-const playing = ref<string | null>(null)
-
-// Photo viewer
-const SHOWN = 6
-const dialog = ref<HTMLDialogElement | null>(null)
-const index = ref(0)
-const photo = computed(() => PHOTOS[index.value])
-
-function openPhoto(i: number) {
-  index.value = i
-  dialog.value?.showModal()
-}
-function step(delta: number) {
-  index.value = (index.value + delta + PHOTOS.length) % PHOTOS.length
-}
-function close() {
-  dialog.value?.close()
-}
-function onKey(e: KeyboardEvent) {
-  // in Arabic the album reads right to left, so the left arrow moves forward
-  if (e.key === 'ArrowLeft') step(isAr.value ? 1 : -1)
-  else if (e.key === 'ArrowRight') step(isAr.value ? -1 : 1)
-}
-function onDialogClick(e: MouseEvent) {
-  if (e.target === dialog.value) close()
-}
 </script>
 
 <template>
@@ -53,7 +26,7 @@ function onDialogClick(e: MouseEvent) {
             <span class="synthetic">{{ t('media.sample') }}</span>
           </p>
         </div>
-        <RouterLink :to="`/${locale}/news`" class="more-link">
+        <RouterLink :to="`/${locale}/media`" class="more-link">
           {{ t('media.allNews') }}
           <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
         </RouterLink>
@@ -95,75 +68,15 @@ function onDialogClick(e: MouseEvent) {
 
       <div class="pv-head">
         <h3 class="sub-title">{{ t('media.photosTitle') }}</h3>
-        <RouterLink :to="`/${locale}/gallery`" class="more-link">
+        <RouterLink :to="{ path: `/${locale}/media`, query: { type: 'photos' } }" class="more-link">
           {{ t('media.album', { n: PHOTOS.length }) }}
           <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
         </RouterLink>
       </div>
 
-      <div class="films">
-        <figure v-for="f in FILMS" :key="f.id" class="film">
-          <div class="film-frame">
-            <video
-              v-if="playing === f.id"
-              :src="f.src"
-              :poster="f.poster"
-              class="film-media"
-              controls
-              autoplay
-              playsinline
-            />
-            <button
-              v-else
-              type="button"
-              class="film-poster"
-              :aria-label="t('media.play', { title: tx(f.title) })"
-              @click="playing = f.id"
-            >
-              <img :src="f.poster" alt="" class="film-media" loading="lazy" />
-              <span class="play" aria-hidden="true">
-                <span class="play-icon"><Play class="size-[18px] fill-current" /></span>
-                <span dir="ltr">{{ f.duration }}</span>
-              </span>
-            </button>
-          </div>
-          <figcaption class="film-cap">
-            <strong>{{ tx(f.title) }}</strong>
-            <span>{{ t('media.illustrative') }}</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <ul class="photos" :aria-label="t('media.galleryAria')">
-        <li v-for="(p, i) in PHOTOS.slice(0, SHOWN)" :key="p.src">
-          <button type="button" class="photo" :aria-label="t('media.openPhoto', { caption: tx(p.caption) })" @click="openPhoto(i)">
-            <img :src="p.src" alt="" :style="{ objectPosition: p.position }" loading="lazy" />
-            <span v-if="i === SHOWN - 1 && PHOTOS.length > SHOWN" class="photo-more" aria-hidden="true">
-              {{ t('media.morePhotos', { n: PHOTOS.length - SHOWN }) }}
-            </span>
-          </button>
-        </li>
-      </ul>
+      <PhotoGallery :limit="6" class="mt-6" />
     </div>
 
-    <dialog ref="dialog" class="lightbox" :aria-label="t('media.galleryAria')" @keydown="onKey" @click="onDialogClick">
-      <button type="button" class="lb-close" :aria-label="t('media.close')" @click="close">
-        <X class="size-6" aria-hidden="true" />
-      </button>
-      <figure class="lb-figure">
-        <img :src="photo.src" :alt="tx(photo.caption)" />
-        <figcaption class="lb-cap">
-          <span>{{ tx(photo.caption) }}</span>
-          <span class="shrink-0">{{ t('media.counter', { i: index + 1, n: PHOTOS.length }) }}</span>
-        </figcaption>
-      </figure>
-      <button type="button" class="lb-btn lb-prev" :aria-label="t('media.prevPhoto')" @click="step(-1)">
-        <ChevronLeft class="size-6 rtl:-scale-x-100" aria-hidden="true" />
-      </button>
-      <button type="button" class="lb-btn lb-next" :aria-label="t('media.nextPhoto')" @click="step(1)">
-        <ChevronRight class="size-6 rtl:-scale-x-100" aria-hidden="true" />
-      </button>
-    </dialog>
   </section>
 </template>
 
@@ -324,210 +237,5 @@ function onDialogClick(e: MouseEvent) {
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px 32px;
-}
-.films {
-  margin-top: 22px;
-  display: grid;
-  gap: 28px;
-}
-@media (width >= 48rem) {
-  .films {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.film-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--color-sea-950);
-}
-.film-poster {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.film-media {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-video.film-media {
-  object-fit: contain;
-}
-.film-poster img {
-  transition: transform 0.7s var(--ease-pour);
-}
-.film-poster:hover img {
-  transform: scale(1.03);
-}
-.film-poster:focus-visible {
-  outline-offset: -4px;
-}
-.play {
-  position: absolute;
-  bottom: 16px;
-  inset-inline-start: 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-block: 6px;
-  padding-inline: 6px 16px;
-  border-radius: 999px;
-  background: rgb(251 248 243 / 0.95);
-  color: var(--color-sea-900);
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: var(--shadow-depth-2);
-}
-.play-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--color-sea-800);
-  color: #fff;
-}
-.film-cap {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.film-cap strong {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 17px;
-}
-.film-cap span {
-  font-size: 13px;
-  color: rgb(15 76 92 / 0.75);
-}
-
-.photos {
-  margin-top: 30px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (width >= 48rem) {
-  .photos {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-.photo {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 8px;
-  background: var(--color-sand-200);
-}
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease-pour);
-}
-.photo:hover img {
-  transform: scale(1.05);
-}
-.photo:focus-visible {
-  outline-offset: 2px;
-}
-.photo-more {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  background: rgb(10 53 64 / 0.66);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.lightbox {
-  width: min(1120px, calc(100vw - 24px));
-  max-width: none;
-  max-height: calc(100dvh - 24px);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  overflow: visible;
-}
-.lightbox::backdrop {
-  background: rgb(5 30 37 / 0.9);
-}
-.lb-figure {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  padding-inline: 64px;
-}
-.lb-figure img {
-  max-width: 100%;
-  max-height: calc(100dvh - 140px);
-  border-radius: 10px;
-  object-fit: contain;
-}
-.lb-cap {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-sand-100);
-}
-.lb-btn,
-.lb-close {
-  position: fixed;
-  display: grid;
-  place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgb(251 248 243 / 0.95);
-  color: var(--color-sea-900);
-  box-shadow: var(--shadow-depth-3);
-  transition: background 0.2s;
-}
-.lb-btn:hover,
-.lb-close:hover {
-  background: #fff;
-}
-.lb-btn {
-  top: 50%;
-  translate: 0 -50%;
-}
-.lb-prev {
-  inset-inline-start: 14px;
-}
-.lb-next {
-  inset-inline-end: 14px;
-}
-.lb-close {
-  top: 14px;
-  inset-inline-end: 14px;
-}
-@media (width < 48rem) {
-  .lb-figure {
-    padding-inline: 0;
-  }
-  .lb-btn {
-    top: auto;
-    bottom: 14px;
-    translate: none;
-  }
 }
 </style>

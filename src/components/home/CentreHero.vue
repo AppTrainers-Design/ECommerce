@@ -2,10 +2,8 @@
 import { ArrowRight } from 'lucide-vue-next'
 import CentreVessel from './CentreVessel.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { useSectionLink } from '@/composables/useSectionLink'
 
-const { t } = useLocalized()
-const { href, go } = useSectionLink()
+const { t, locale } = useLocalized()
 
 const PARTNERS = [
   { role: 'footer.owned', name: 'footer.aseza' },
@@ -25,11 +23,11 @@ const PARTNERS = [
       <p class="lede">{{ t('centre.lede') }}</p>
 
       <div class="act">
-        <a :href="href('about')" class="cta" @click="go($event, 'about')">
+        <RouterLink :to="`/${locale}/about`" class="cta">
           {{ t('centre.cta') }}
           <ArrowRight class="size-5 rtl:-scale-x-100" aria-hidden="true" />
-        </a>
-        <a :href="href('market')" class="shop-link" @click="go($event, 'market')">{{ t('centre.shop') }}</a>
+        </RouterLink>
+        <RouterLink :to="`/${locale}/market`" class="shop-link">{{ t('centre.shop') }}</RouterLink>
       </div>
 
       <ul class="partners" :aria-label="t('about.partnersTitle')">

@@ -5,27 +5,19 @@ import { Menu, Search, ShoppingBag, X } from 'lucide-vue-next'
 import BrandMark from './BrandMark.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCart } from '@/stores/useCart'
-import { useCurrentSection, useSectionLink } from '@/composables/useSectionLink'
 
 const { t, locale } = useLocalized()
 const route = useRoute()
 const { count } = useCart()
 
-// The official website first, the market last; each item jumps to its section of the home page.
+// The official website first, the market last; each item has a page of its own.
 const NAV = ['about', 'workshops', 'facilities', 'circular', 'media', 'market'] as const
 
 const open = ref(false)
 const scrolled = ref(false)
 
 const to = (section?: string) => (section ? `/${locale.value}/${section}` : `/${locale.value}`)
-const { href, go } = useSectionLink()
-const current = useCurrentSection()
-const isActive = (id: string) => route.name === 'home' && current.value === id
-
-function navigate(e: MouseEvent, id: string) {
-  open.value = false
-  go(e, id)
-}
+const isActive = (item: string) => route.name === item || (item === 'media' && route.name === 'article')
 
 const otherLocale = computed(() => (locale.value === 'ar' ? 'en' : 'ar'))
 const switchTarget = computed(() => {
@@ -61,14 +53,7 @@ watch(
       <nav class="hidden xl:block" :aria-label="t('a11y.mainNav')">
         <ul class="flex items-center gap-7 xl:gap-9">
           <li v-for="item in NAV" :key="item">
-            <a
-              :href="href(item)"
-              class="nav-link"
-              :class="{ 'is-active': isActive(item) }"
-              :aria-current="isActive(item) ? 'location' : undefined"
-              @click="navigate($event, item)"
-              >{{ t(`nav.${item}`) }}</a
-            >
+            <RouterLink :to="to(item)" class="nav-link" :class="{ 'is-active': isActive(item) }">{{ t(`nav.${item}`) }}</RouterLink>
           </li>
         </ul>
       </nav>
@@ -101,7 +86,7 @@ watch(
     <nav v-show="open" id="mobile-nav" class="mobile-nav xl:hidden" :aria-label="t('a11y.mainNav')">
       <ul class="container-page py-4">
         <li v-for="item in NAV" :key="item">
-          <a :href="href(item)" class="mobile-link" @click="navigate($event, item)">{{ t(`nav.${item}`) }}</a>
+          <RouterLink :to="to(item)" class="mobile-link" :class="{ 'is-active': isActive(item) }">{{ t(`nav.${item}`) }}</RouterLink>
         </li>
       </ul>
     </nav>
@@ -203,6 +188,9 @@ watch(
 .mobile-nav {
   border-top: 1px solid rgb(15 76 92 / 0.1);
   background: var(--color-paper);
+}
+.mobile-link.is-active {
+  color: var(--color-lagoon-700);
 }
 .mobile-link {
   display: block;

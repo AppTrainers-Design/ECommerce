@@ -105,3 +105,70 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Shared section grammar for the inner pages: every band is a poured layer with a wavy top edge. */
+@layer components {
+  .band {
+    position: relative;
+  }
+  .band-edge {
+    position: absolute;
+    inset-inline: 0;
+    top: -21px;
+    height: 22px;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+    line-height: 1.25;
+  }
+  .h-sub {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+    line-height: 1.4;
+  }
+  .link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 6px;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--color-lagoon-700);
+    text-decoration: underline;
+    text-decoration-color: rgb(23 107 107 / 0.35);
+  }
+  .link-more:hover {
+    text-decoration-color: currentColor;
+  }
+  .btn-coral {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding-inline: 28px;
+    border-radius: 6px;
+    background: var(--color-coral-500);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-coral:hover {
+    background: var(--color-coral-600);
+  }
+  .tag-sample {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--color-sand-200);
+    color: var(--color-sea-800);
+    font-weight: 600;
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+}

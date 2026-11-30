@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
 import CentreHero from '@/components/home/CentreHero.vue'
 import AboutSection from '@/components/home/AboutSection.vue'
 import WorkshopsSection from '@/components/home/WorkshopsSection.vue'
@@ -11,21 +10,15 @@ import EventsSection from '@/components/home/EventsSection.vue'
 import MarketSection from '@/components/home/MarketSection.vue'
 import FeaturedProducts from '@/components/home/FeaturedProducts.vue'
 import DonateSection from '@/components/home/DonateSection.vue'
-import { spySections } from '@/composables/useSectionLink'
 
-// The official website leads; the market follows lower on the same page.
-let stopSpy: (() => void) | undefined
-onMounted(() => {
-  stopSpy = spySections(['top', 'about', 'workshops', 'facilities', 'circular', 'media', 'market', 'donate'])
-})
-onUnmounted(() => stopSpy?.())
+// The official website leads; each header item has its own page, the market follows lower on the page.
 </script>
 
 <template>
   <CentreHero />
   <AboutSection />
   <WorkshopsSection />
-  <FacilitiesSection />
+  <FacilitiesSection compact />
   <CircularSection />
   <ImpactSection />
   <MediaSection />

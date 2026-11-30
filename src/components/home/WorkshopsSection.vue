@@ -22,7 +22,7 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
         <ul class="ws-list">
           <li v-for="w in WORKSHOPS" :key="w.key">
             <RouterLink
-              :to="`/${locale}/workshops/${w.key}`"
+              :to="{ path: `/${locale}/workshops`, hash: `#ws-${w.key}` }"
               class="ws-row"
               :class="{ 'is-active': w.key === activeKey }"
               @mouseenter="activeKey = w.key"
@@ -39,7 +39,13 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
             </RouterLink>
           </li>
         </ul>
-        <p class="mt-6 text-[13px] text-sea-800/75">{{ t('workshops.indicative') }}</p>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <RouterLink :to="`/${locale}/workshops`" class="link-more">
+            {{ t('workshops.all') }}
+            <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
+          </RouterLink>
+          <p class="text-[13px] text-sea-800/75">{{ t('workshops.indicative') }}</p>
+        </div>
       </div>
 
       <figure class="ws-preview" aria-hidden="true">
