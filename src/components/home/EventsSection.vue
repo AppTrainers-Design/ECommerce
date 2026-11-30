@@ -8,7 +8,7 @@ const { t, tx, date, num, locale } = useLocalized()
 </script>
 
 <template>
-  <section class="events" aria-labelledby="ev-title">
+  <section id="events" class="events" aria-labelledby="ev-title">
     <WaveEdge :variant="0" class="section-edge text-paper" />
     <div class="container-page py-20 lg:py-24">
       <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">

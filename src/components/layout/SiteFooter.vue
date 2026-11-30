@@ -2,14 +2,48 @@
 import BrandMark from './BrandMark.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
+import { useSectionLink } from '@/composables/useSectionLink'
 
 const { t, locale } = useLocalized()
 const to = (section: string) => `/${locale.value}/${section}`
+const { href, go } = useSectionLink()
 
-const COLUMNS = [
-  { title: 'footer.colMarket', links: ['market', 'entrepreneurs', 'cart', 'account'] },
-  { title: 'footer.colCentre', links: ['about', 'workshops', 'impact', 'news'] },
-  { title: 'footer.colServices', links: ['donate', 'collection-points', 'training', 'faq'] },
+/** `section` jumps to a part of the home page; `route` opens a page of its own. */
+interface FooterLink {
+  label: string
+  section?: string
+  route?: string
+}
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'footer.colCentre',
+    links: [
+      { label: 'about', section: 'about' },
+      { label: 'workshops', section: 'workshops' },
+      { label: 'facilities', section: 'facilities' },
+      { label: 'circular', section: 'circular' },
+      { label: 'media', section: 'media' },
+    ],
+  },
+  {
+    title: 'footer.colMarket',
+    links: [
+      { label: 'market', section: 'market' },
+      { label: 'entrepreneurs', route: 'entrepreneurs' },
+      { label: 'cart', route: 'cart' },
+      { label: 'account', route: 'account' },
+    ],
+  },
+  {
+    title: 'footer.colServices',
+    links: [
+      { label: 'donate', section: 'donate' },
+      { label: 'training', section: 'events' },
+      { label: 'impact', section: 'impact' },
+      { label: 'collection-points', route: 'collection-points' },
+      { label: 'faq', route: 'faq' },
+    ],
+  },
 ]
 
 const PARTNERS = [
@@ -42,8 +76,11 @@ const PARTNERS = [
         <div v-for="col in COLUMNS" :key="col.title">
           <h2 class="text-[13.5px] font-semibold text-sand-400">{{ t(col.title) }}</h2>
           <ul class="mt-3 space-y-2">
-            <li v-for="link in col.links" :key="link">
-              <RouterLink :to="to(link)" class="footer-link">{{ t(`nav.${link}`) }}</RouterLink>
+            <li v-for="link in col.links" :key="link.label">
+              <a v-if="link.section" :href="href(link.section)" class="footer-link" @click="go($event, link.section)">{{
+                t(`nav.${link.label}`)
+              }}</a>
+              <RouterLink v-else :to="to(link.route ?? '')" class="footer-link">{{ t(`nav.${link.label}`) }}</RouterLink>
             </li>
           </ul>
         </div>

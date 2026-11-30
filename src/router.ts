@@ -1,11 +1,19 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomePage from '@/pages/HomePage.vue'
 import { i18n, setLocale, type Locale } from '@/i18n'
+import { SECTION_OFFSET } from '@/composables/useSectionLink'
 
 export const router = createRouter({
   // Hash history: deep links never 404 on GitHub Pages.
   history: createWebHashHistory(),
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  scrollBehavior: (to, _from, saved) => {
+    if (saved) return saved
+    if (to.hash) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      return { el: to.hash, top: SECTION_OFFSET, behavior: reduce ? 'auto' : 'smooth' }
+    }
+    return { top: 0 }
+  },
   routes: [
     { path: '/', redirect: '/ar' },
     { path: '/:locale(ar|en)', name: 'home', component: HomePage },

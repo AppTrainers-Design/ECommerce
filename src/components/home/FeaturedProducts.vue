@@ -3,13 +3,14 @@ import { ArrowRight } from 'lucide-vue-next'
 import ProductTile from './ProductTile.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { PRODUCTS } from '@/data/products'
+import { HERO_PIECES, PRODUCTS } from '@/data/products'
 
 const { t, locale } = useLocalized()
+const items = PRODUCTS.filter((p) => !HERO_PIECES.includes(p.id)).slice(0, 4)
 </script>
 
 <template>
-  <section class="featured" aria-labelledby="featured-title">
+  <section id="featured" class="featured" aria-labelledby="featured-title">
     <WaveEdge :variant="2" class="section-edge text-paper" />
     <div class="container-page py-20 lg:py-24">
       <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -23,8 +24,8 @@ const { t, locale } = useLocalized()
         </RouterLink>
       </div>
 
-      <div class="mt-12 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
-        <ProductTile v-for="p in PRODUCTS" :key="p.id" :product="p" />
+      <div class="mt-12 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+        <ProductTile v-for="p in items" :key="p.id" :product="p" />
       </div>
     </div>
   </section>

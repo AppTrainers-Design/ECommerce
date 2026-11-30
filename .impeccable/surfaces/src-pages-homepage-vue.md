@@ -8,34 +8,34 @@ related_targets: ["src/components/layout/SiteHeader.vue","src/components/layout/
 # Home — surface brief
 
 ## Scope and mode
-The public Home page (`#/ar`, `#/en`) and the shared site shell (ribbon, header, footer). Visitor mode: **Persuade**.
+The public Home page (`#/ar`, `#/en`) and the shared site shell (ribbon, header, footer). Since 2026-11-30 the Home is the Centre's official-website front page, institutional first, with the marketplace lower on the same page (user: "خليها مؤسسية أولاً", one main page rather than separate pages for now). Visitor mode: **Persuade**.
 
 ## Audience, job, action
-- UNDP / ASEZA evaluators browsing as if this were the live CCEC site; in-world shoppers, donors, trainees.
-- Job: believe within seconds that this is a professional, ready-to-sell marketplace (user's priority), then see that every piece carries its material origin.
-- Primary action: shop (search or "تسوّق الآن"). Secondary: request a material collection; join a workshop or event.
+- UNDP / ASEZA evaluators browsing as if this were the live CCEC site; residents, donors, trainees, shoppers.
+- Job: grasp in seconds what the Centre is and who stands behind it, then find every official-website requirement on one page: about the Centre, workshops, facilities, news and articles, photos and videos, the circular economy and the 9Rs; Arabic and English; phone, tablet and desktop.
+- Primary action: learn about the Centre. Secondary: explore a workshop, shop the workshops' products, request a collection.
 
 ## Proof and content
-Synthetic but labelled: product catalogue, prices in JOD, vendors, RT-CMS indicator values. Representative Unsplash photography (credited). RFP facts: seven workshops, 9Rs, three planned SCCPs.
+RFP facts: seven workshops, the 9R ladder, three planned SCCPs, partner roles (ASEZA owns, UNDP implements, the EU funds). Synthetic and labelled: news, articles, facility details, gallery captions, two illustrative films cut from the demo photos, the catalogue, RT-CMS values.
 
 ## Constraints
-Arabic-first RTL with English mirror; WCAG 2.2 AA; no visual excess; no eco clichés (leaves, recycling arrows, globes); demo ribbon always visible; no bid pricing.
+Arabic-first RTL with English mirror; WCAG 2.2 AA; no visual excess; no eco clichés (leaves, recycling arrows, globes; the 9R ladder never becomes a loop of arrows); demo ribbon always visible; no bid pricing; never fabricate endorsements or quotes from the partners.
 
 ## Memorable moment
-The arch vessel: a featured piece standing on the poured strata of its own materials. Switching the piece re-pours the strata and moves the single "now" marker on the 9R line to the strategy that made it.
+The Centre's sand bottle: an arch vessel with Aqaba's gulf in its window over seven poured strata, one per workshop; touching a layer pours that workshop's photograph into the window and names it on the chip.
 
 ## Unresolved
-Official CCEC brand (tokens will be swapped); real product photography; final workshop names.
+Official CCEC brand (tokens will be swapped); real photography and film; final workshop and facility names; SCCP locations.
 
 ## Direction contract
-THESIS: The store pours like a Jordanian sand bottle: each piece stands on strata of the materials it was made from; each section is a layer. Refuses white grids, leaf badges, recycling arrows.
+THESIS: The Centre pours like a Jordanian sand bottle: Aqaba in the window, seven workshops as strata, each section below a layer. Refuses the NGO slider, mission cards and logo wall.
 
-OWN-WORLD: Paper ground; wavy poured strata in sand, sand-400, ochre, lagoon, deep sea; arch-topped vessels; Kufam heavy over Readex Pro; coral only on the one live action; depth scale 0–4.
+OWN-WORLD: Paper ground; wavy poured strata in sand, ochre, lagoon, deep sea; arch vessels and windows; Kufam heavy over Readex Pro; coral only on each view's one live action.
 
-STORY: Ready store in seconds (search, prices, unique pieces), then each piece's material origin and 9R, then donate materials or join a workshop.
+STORY: Who runs the Centre, how material moves through it, its workshops, facilities, 9R ladder, news and films, then its market.
 
-FIRST VIEWPORT: RTL. Right: kicker, headline with "موادّ مُستعادة" on a sand band, search plus coral "تسوّق الآن", donate link, three facts. Left: arch vessel, photo over composition strata, name and price chip. Category strata at the fold.
+FIRST VIEWPORT: RTL. Right: three-line headline, last line on a sand band; lede; coral "تعرّف على المركز", shop link, partner line. Left: arch vessel, Aqaba over seven labelled workshop strata; touching a layer pours its photo in.
 
-FORM: sand-bottle strata, candidate 4 of 7, seed ee168060.
+FORM: sand-bottle strata, candidate 4 of 7, seed ee168060; Home recomposed institutional-first.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

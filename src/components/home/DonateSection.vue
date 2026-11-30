@@ -8,7 +8,7 @@ const STEPS = ['donate.step1', 'donate.step2', 'donate.step3']
 </script>
 
 <template>
-  <section class="donate" aria-labelledby="donate-title">
+  <section id="donate" class="donate" aria-labelledby="donate-title">
     <WaveEdge :variant="3" class="section-edge text-sea-800" />
     <div class="container-page grid gap-14 pb-28 pt-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-20 lg:pt-24">
       <div>

@@ -27,12 +27,23 @@ npm run preview    # serve the built site at http://localhost:4173
 ## Status
 
 **Step 1 — design gate (done):** scaffold, design tokens, site shell (demo ribbon,
-header, footer) and the full Home page in Arabic and English. Every other link opens
-a "coming soon" page on purpose.
+header, footer) and the Home page in Arabic and English.
 
-Next steps (after design approval): marketplace, product page with QR traceability,
-cart and checkout, donate-and-collect request, impact page, role-based admin with
-simulated Collection App / RT-CMS integrations, then GitHub Pages deployment.
+**Step 2 — official website first (current):** the Home page is now the Centre's
+institutional front page, with the marketplace lower on the same page:
+
+- the Centre and its partners (hero, about, the material's journey)
+- the seven workshops and the facilities (with an illustrative plan)
+- the circular economy and the 9R ladder (R0–R9), with the RT-CMS impact panel
+- the media centre: news, articles, a photo viewer and two short illustrative films
+- events, the market (featured piece and departments) and the donate-and-collect call
+
+The header and footer jump to these sections (`#/ar#about`, `#/en#media`, ...). Links to
+pages that are not built yet open a "coming soon" page on purpose.
+
+Next steps: dedicated pages (about, workshops, news and article pages, gallery),
+marketplace, product page with QR traceability, cart and checkout, donate-and-collect
+request, role-based admin with simulated Collection App / RT-CMS integrations.
 
 ## How it is put together
 
@@ -49,5 +60,6 @@ simulated Collection App / RT-CMS integrations, then GitHub Pages deployment.
 ## Assets to replace before any real use
 
 - `public/images/*` — representative Unsplash photos (see `CREDITS.md`).
+- `public/media/*.webm` — illustrative films made from those photos; replace with the Centre's footage.
 - `public/logos/*.svg` — placeholders for the official ASEZA, UNDP and EU logos
   (keep the file names).

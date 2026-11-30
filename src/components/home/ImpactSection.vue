@@ -25,7 +25,7 @@ const showTable = ref(false)
 </script>
 
 <template>
-  <section class="impact" aria-labelledby="impact-title">
+  <section id="impact" class="impact" aria-labelledby="impact-title">
     <WaveEdge :variant="2" class="section-edge text-paper" />
     <div class="container-page grid gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-24 lg:py-24">
       <div>

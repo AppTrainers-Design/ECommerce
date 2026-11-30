@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { WORKSHOPS, type WorkshopKey } from '@/data/workshops'
+import { useActiveWorkshop } from '@/composables/useActiveWorkshop'
+import { WORKSHOPS } from '@/data/workshops'
 
 const { t, tx, locale } = useLocalized()
-const activeKey = ref<WorkshopKey>(WORKSHOPS[0].key)
+const { active: activeKey } = useActiveWorkshop()
 const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
 </script>
 
 <template>
-  <section class="workshops" aria-labelledby="ws-title">
+  <section id="workshops" class="workshops" aria-labelledby="ws-title">
     <WaveEdge :variant="4" class="section-edge text-sand-200" />
     <div class="container-page grid gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-20 lg:py-24">
       <div>

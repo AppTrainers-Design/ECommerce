@@ -35,7 +35,12 @@
     "privacy": "Privacy",
     "product": "Product page",
     "search": "Search results",
-    "collection-points": "Satellite collection points"
+    "collection-points": "Satellite collection points",
+    "facilities": "Facilities",
+    "circular": "Circular economy",
+    "media": "Media centre",
+    "booking": "Facility booking",
+    "gallery": "Photos and films"
   },
   "lang": {
     "switch": "ع",
@@ -46,6 +51,90 @@
     "kg": "kg",
     "t": "t"
   },
+  "centre": {
+    "l1": "A centre in Aqaba",
+    "l2": "giving materials",
+    "l3": "a second life",
+    "lede": "The Creative Circular Economy Centre takes in what Aqaba’s homes, hotels and businesses no longer need, remakes it in seven specialised workshops, and trains the city’s young women and men in circular crafts.",
+    "cta": "Discover the Centre",
+    "shop": "Shop the workshops’ pieces",
+    "vesselAria": "The Centre’s seven workshops",
+    "chipPlace": "Aqaba, on the Red Sea",
+    "chipHint": "Seven workshops under one roof. Pick any layer to see its workshop.",
+    "makes": "Makes: {list}",
+    "visit": "About this workshop"
+  },
+  "about": {
+    "title": "About the Centre",
+    "statement": "A social enterprise in Aqaba that takes in materials their owners no longer need, remakes them in seven specialised workshops, sells what it makes in an open market, and opens its doors to training and entrepreneurship.",
+    "missionTitle": "Our mission",
+    "mission": "To keep materials in use for as long as possible, and to turn what Aqaba throws away into products, jobs and skills for its people.",
+    "visionTitle": "Our vision",
+    "vision": "An Aqaba where nothing useful ends up in landfill.",
+    "partnersTitle": "The Centre’s partners",
+    "asezaRole": "Owns and oversees the Centre",
+    "undpRole": "Implements the project",
+    "euRole": "Funds the project",
+    "journeyTitle": "How material travels through the Centre",
+    "s1t": "We take materials in",
+    "s1": "From homes, hotels and businesses, and from satellite collection points across the city.",
+    "s2t": "We sort and record them",
+    "s2": "Every batch is weighed, classified and logged, so each material keeps a record you can trace.",
+    "s3t": "We remake them",
+    "s3": "The seven workshops turn them into new furniture, lighting, textiles and tools.",
+    "s4t": "We sell and teach",
+    "s4": "Pieces go on sale in the Centre’s market, and the workshops double as classrooms for the crafts.",
+    "more": "The Centre’s full story"
+  },
+  "facilities": {
+    "title": "The Centre’s facilities",
+    "lede": "Spaces equipped for making, learning and showing; some can be booked for courses, events and entrepreneurs.",
+    "planAria": "Illustrative plan of the Centre’s facilities",
+    "planNote": "Illustrative plan, not to scale. Facility names and capacities are indicative.",
+    "entrance": "Entrance",
+    "offsite": "Off-site",
+    "bookable": "Bookable",
+    "planned": "Planned",
+    "book": "Book a room or space"
+  },
+  "circular": {
+    "title": "The circular economy: keeping material in the loop",
+    "linearTitle": "The linear economy",
+    "linear": "Take, make, use, throw away. Most materials end up in landfill after a short life.",
+    "circularTitle": "The circular economy",
+    "circularText": "Keep products and materials in use at their highest value for as long as possible, and let go only of what cannot be saved.",
+    "ladderTitle": "The 9R ladder",
+    "ladderLede": "Rungs ordered from most circular to least. The higher the rung where a material stops, the more value it keeps. Pick any rung to see how the Centre applies it.",
+    "more": "More circular",
+    "less": "Less circular",
+    "atCentre": "At the Centre",
+    "example": "From the market",
+    "ladderAria": "The ladder of circular economy strategies, R0 to R9",
+    "learn": "Read about the circular economy"
+  },
+  "media": {
+    "title": "Media centre",
+    "lede": "News and articles from the Centre, with photos and short films from its workshops.",
+    "sample": "Sample content for the demo",
+    "news": "News",
+    "article": "Article",
+    "readMin": "{n}-minute read",
+    "allNews": "All news and articles",
+    "photosTitle": "Photos and films",
+    "album": "Full photo album ({n})",
+    "play": "Play the film: {title}",
+    "illustrative": "Illustrative film made from demo photos",
+    "openPhoto": "Open photo: {caption}",
+    "morePhotos": "{n} more photos",
+    "galleryAria": "Photos from the Centre",
+    "close": "Close",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "counter": "{i} of {n}"
+  },
+  "market": {
+    "departments": "Market departments"
+  },
   "hero": {
     "l1": "One-of-a-kind pieces,",
     "l2": "made in Aqaba from",
@@ -54,7 +143,6 @@
     "searchLabel": "Search the market",
     "searchPlaceholder": "Search: chair, lamp, bag…",
     "cta": "Shop now",
-    "donate": "Materials you no longer need? Request a doorstep collection",
     "onlyOne": "Only one",
     "inStock": "{n} in stock",
     "saved": "Saved {kg} kg from landfill",
@@ -77,14 +165,6 @@
     "unique": "One of a kind",
     "left": "{n} left",
     "materialsAria": "Materials: {list}"
-  },
-  "rs": {
-    "title": "Nine ways to keep material in the loop",
-    "lede": "Every piece in the market went through one of these strategies. The marker shows the one behind the piece featured above; pick any station to learn more.",
-    "now": "Featured piece",
-    "example": "From the market",
-    "noExample": "No piece in the market shows this one right now; it is practised in the Centre’s daily work, workshops and events, such as open repair days.",
-    "lineAria": "The nine circular economy strategies"
   },
   "impact": {
     "title": "Impact you can measure",
