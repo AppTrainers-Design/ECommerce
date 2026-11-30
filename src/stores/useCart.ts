@@ -61,5 +61,7 @@ export function useCart() {
     return ordered
   }
 
-  return { lines, count, qtyOf, canAdd, add, setQty, remove, subtotal, kgSaved, available, checkout, lineKey }
+  const soldOf = (id: string) => sold.value[id] ?? 0
+
+  return { lines, count, qtyOf, canAdd, add, setQty, remove, subtotal, kgSaved, available, soldOf, checkout, lineKey }
 }

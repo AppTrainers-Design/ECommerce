@@ -4,6 +4,7 @@ import { i18n, setLocale, type Locale } from '@/i18n'
 import { SECTION_OFFSET } from '@/composables/useSectionLink'
 import { newsById } from '@/data/news'
 import { productById } from '@/data/products'
+import { useAdmin, type Perm } from '@/stores/useAdmin'
 
 const L = '/:locale(ar|en)'
 
@@ -46,6 +47,25 @@ export const router = createRouter({
     { path: `${L}/faq`, name: 'faq', component: () => import('@/pages/FaqPage.vue') },
     { path: `${L}/contact`, name: 'contact', component: () => import('@/pages/ContactPage.vue') },
     { path: `${L}/collection-points`, redirect: (to) => ({ path: `/${String(to.params.locale)}/facilities`, hash: '#sccp' }) },
+    // role-based administration
+    { path: `${L}/admin/login`, name: 'admin-login', component: () => import('@/admin/AdminLogin.vue'), meta: { admin: true, title: 'admin.login.title' } },
+    {
+      path: `${L}/admin`,
+      component: () => import('@/admin/AdminLayout.vue'),
+      meta: { admin: true },
+      children: [
+        { path: '', redirect: (to) => `/${String(to.params.locale)}/admin/dashboard` },
+        { path: 'dashboard', name: 'admin-dashboard', component: () => import('@/admin/pages/DashboardView.vue'), meta: { perm: 'dashboard', title: 'admin.nav.dashboard' } },
+        { path: 'orders', name: 'admin-orders', component: () => import('@/admin/pages/OrdersView.vue'), meta: { perm: 'orders', title: 'admin.nav.orders' } },
+        { path: 'collections', name: 'admin-collections', component: () => import('@/admin/pages/CollectionsView.vue'), meta: { perm: 'collections', title: 'admin.nav.collections' } },
+        { path: 'products', name: 'admin-products', component: () => import('@/admin/pages/ProductsView.vue'), meta: { perm: 'products', title: 'admin.nav.products' } },
+        { path: 'bookings', name: 'admin-bookings', component: () => import('@/admin/pages/BookingsView.vue'), meta: { perm: 'bookings', title: 'admin.nav.bookings' } },
+        { path: 'vendors', name: 'admin-vendors', component: () => import('@/admin/pages/VendorsView.vue'), meta: { perm: 'vendors', title: 'admin.nav.vendors' } },
+        { path: 'integrations', name: 'admin-integrations', component: () => import('@/admin/pages/IntegrationsView.vue'), meta: { perm: 'integrations', title: 'admin.nav.integrations' } },
+        { path: 'users', name: 'admin-users', component: () => import('@/admin/pages/UsersView.vue'), meta: { perm: 'users', title: 'admin.nav.users' } },
+        { path: 'audit', name: 'admin-audit', component: () => import('@/admin/pages/AuditView.vue'), meta: { perm: 'audit', title: 'admin.nav.audit' } },
+      ],
+    },
     { path: `${L}/search`, redirect: (to) => ({ path: `/${String(to.params.locale)}/market`, query: to.query }) },
     {
       path: '/:locale(ar|en)/:section/:rest(.*)*',
@@ -57,7 +77,15 @@ export const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  setLocale(((to.params.locale as string) || 'ar') as Locale)
+  const locale = ((to.params.locale as string) || 'ar') as Locale
+  setLocale(locale)
+  // the admin panel: signed in (with MFA where the role needs it), and only the screens the role may see
+  if (to.meta.admin && to.name !== 'admin-login') {
+    const { signedIn, can } = useAdmin()
+    if (!signedIn.value) return { path: `/${locale}/admin/login`, query: { next: to.fullPath } }
+    const perm = to.meta.perm as Perm | undefined
+    if (perm && !can(perm)) return `/${locale}/admin/dashboard`
+  }
 })
 
 router.afterEach((to) => {
@@ -79,6 +107,7 @@ router.afterEach((to) => {
   if (name === 'article') section = newsById(String(to.params.id))?.title[locale] ?? ''
   else if (name === 'product') section = productById(String(to.params.id))?.name[locale] ?? ''
   else if (name === 'soon') section = t(`nav.${String(to.params.section)}`)
+  else if (typeof to.meta.title === 'string') section = t(to.meta.title)
   else if (name && name !== 'home') section = t(TITLES[name] ?? `nav.${name}`)
   document.title = section ? `${section} · ${base}` : base
 })

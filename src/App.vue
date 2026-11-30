@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import DemoRibbon from '@/components/layout/DemoRibbon.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import ToastRegion from '@/components/layout/ToastRegion.vue'
+
+const route = useRoute()
+// the admin panel brings its own layout; the public header and footer stay out of it
+const isAdmin = computed(() => !!route.meta.admin)
 
 // Hash routing owns the URL fragment, so the skip link moves focus itself.
 function skipToContent() {
@@ -13,11 +19,14 @@ function skipToContent() {
 <template>
   <button type="button" class="skip-link" @click="skipToContent">{{ $t('a11y.skip') }}</button>
   <DemoRibbon />
-  <SiteHeader />
-  <main id="main" tabindex="-1" class="outline-none">
-    <RouterView />
-  </main>
-  <SiteFooter />
+  <RouterView v-if="isAdmin && route.name !== 'admin-login'" />
+  <template v-else>
+    <SiteHeader v-if="!isAdmin" />
+    <main id="main" tabindex="-1" class="outline-none">
+      <RouterView />
+    </main>
+    <SiteFooter v-if="!isAdmin" />
+  </template>
   <ToastRegion />
 </template>
 

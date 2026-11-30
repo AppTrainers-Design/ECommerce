@@ -2,21 +2,10 @@
 import { computed, nextTick, reactive, ref } from 'vue'
 import { CheckCircle2 } from 'lucide-vue-next'
 import { useLocalized } from '@/composables/useLocalized'
-import { persisted } from '@/stores/persist'
+import { useBookings, type Booking } from '@/stores/useRequests'
 import { useToast } from '@/stores/useToast'
 import { FACILITIES, type FacilityKey } from '@/data/facilities'
 
-interface Booking {
-  ref: string
-  facility: FacilityKey
-  date: string
-  slot: 'morning' | 'noon'
-  people: number
-  purpose: string
-  name: string
-  phone: string
-  at: string
-}
 
 const { t, tx } = useLocalized()
 const { show } = useToast()
@@ -24,7 +13,7 @@ const { show } = useToast()
 const BOOKABLE = FACILITIES.filter((f) => f.bookable)
 const CAPACITY: Partial<Record<FacilityKey, number>> = { training: 30, lab: 12 }
 
-const bookings = persisted<Booking[]>('bookings', [])
+const { submit: book } = useBookings()
 const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
 
 const form = reactive({
@@ -60,9 +49,7 @@ async function submit() {
     root.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     return
   }
-  const year = form.date.slice(0, 4)
-  const ref = `CCEC-BK-${year}-${String(41 + bookings.value.length).padStart(4, '0')}`
-  bookings.value.push({ ref, ...form, at: new Date().toISOString() })
+  const ref = book({ ...form })
   sent.value = ref
   show(t('facilitiesPage.sentTitle'))
 }

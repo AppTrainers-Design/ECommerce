@@ -54,8 +54,24 @@ pages that are not built yet open a "coming soon" page on purpose.
 - demo state lives in `localStorage`; "simulate next stage" buttons stand in for the
   operator until the admin panel exists
 
-Next steps: role-based admin (orders, collection requests, products and stock,
-integrations with simulated RT-CMS / Collection App), entrepreneurs and user account.
+**Step 4 — role-based administration (current):** `#/ar/admin` (also linked from the
+demo ribbon). Pick a demo role; the two admin roles pass a two-step verification screen
+(demo code `482913`).
+
+| Role | Sees |
+|---|---|
+| ASEZA super admin | everything, read-only on daily operations; users and roles, vendor approval, audit log |
+| CCEC operator | dashboard, orders, collection requests, products and stock, bookings, vendors, integrations, audit log |
+| Approved vendor | their own products and stock, and the orders that include them |
+
+Screens: dashboard (KPIs, charts with a table view, alerts, recent activity), orders,
+collection requests (schedule, weigh, send to a workshop, with a Collection App sync log),
+products (Arabic and English names, price, stock), bookings and registrations, vendor
+approvals, integrations (Collection App, RT-CMS, payment gateway, email/SMS) with sandbox
+test calls showing request and response, users and the permission matrix, and the audit
+log. Everything the panel changes shows on the public site at once (same browser).
+
+Next: entrepreneurs and the customer account.
 
 ## How it is put together
 

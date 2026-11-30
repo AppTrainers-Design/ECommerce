@@ -26,8 +26,8 @@ function go() {
 
 const mine = computed(() =>
   [
-    ...orders.value.map((o) => ({ ref: o.ref, kind: t('track.orderKind'), to: `/${locale.value}/order/${o.ref}`, at: o.createdAt })),
-    ...collections.value.map((c) => ({ ref: c.ref, kind: t('track.colKind'), to: `/${locale.value}/donate/${c.ref}`, at: c.createdAt })),
+    ...orders.value.filter((o) => !o.seed).map((o) => ({ ref: o.ref, kind: t('track.orderKind'), to: `/${locale.value}/order/${o.ref}`, at: o.createdAt })),
+    ...collections.value.filter((c) => !c.seed).map((c) => ({ ref: c.ref, kind: t('track.colKind'), to: `/${locale.value}/donate/${c.ref}`, at: c.createdAt })),
   ].sort((a, b) => b.at.localeCompare(a.at)),
 )
 </script>
