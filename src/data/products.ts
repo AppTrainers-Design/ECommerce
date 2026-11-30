@@ -162,6 +162,3 @@ export const PRODUCTS: Product[] = [
 ]
 
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id)
-
-/** The three pieces the home vessel rotates through, each made by a different R. */
-export const HERO_PIECES = ['p-hat-lamp', 'p-pallet-sofa', 'p-ceramic-set']

@@ -32,7 +32,6 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
               <span class="ws-text">
                 <strong class="ws-name">{{ tx(w.name) }}</strong>
                 <span class="ws-makes">{{ tx(w.makes) }}</span>
-                <span class="ws-takes">{{ t('workshops.takes') }}: {{ tx(w.takes) }}</span>
               </span>
               <span class="ws-count">{{ t('workshops.products', { n: w.products }) }}</span>
               <ArrowRight class="ws-arrow size-5 rtl:-scale-x-100" aria-hidden="true" />
@@ -84,7 +83,7 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
   grid-template-columns: 56px minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  padding: 16px 8px;
+  padding: 12px 8px;
   border-bottom: 1px solid rgb(15 76 92 / 0.16);
   color: var(--color-sea-800);
   text-decoration: none;
@@ -97,7 +96,7 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
 @media (width >= 64rem) {
   .ws-row {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    padding: 18px 14px;
+    padding: 13px 14px;
   }
 }
 .ws-thumb {
@@ -124,10 +123,6 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
 }
 .ws-makes {
   font-size: 15px;
-}
-.ws-takes {
-  font-size: 13.5px;
-  color: rgb(15 76 92 / 0.78);
 }
 .ws-count {
   display: none;

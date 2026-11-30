@@ -1289,5 +1289,10 @@
       "booking": "The training hall and innovation lab",
       "innovation": "Incubation and open calls"
     }
+  },
+  "home": {
+    "circularTitle": "The circular economy and our impact",
+    "newsTitle": "Latest news and events",
+    "upcoming": "Upcoming events"
   }
 }
