@@ -41,9 +41,21 @@ institutional front page, with the marketplace lower on the same page:
 The header and footer jump to these sections (`#/ar#about`, `#/en#media`, ...). Links to
 pages that are not built yet open a "coming soon" page on purpose.
 
-Next steps: dedicated pages (about, workshops, news and article pages, gallery),
-marketplace, product page with QR traceability, cart and checkout, donate-and-collect
-request, role-based admin with simulated Collection App / RT-CMS integrations.
+**Step 3 — shopping and services (current):**
+
+- product page with materials, impact, variants and a **QR code** that opens the piece's
+  public trace record (`#/ar/trace/CCEC-TR-26-0412`)
+- cart, guest checkout (pickup or delivery in Aqaba), payment by card through a
+  **simulated hosted gateway** (no card data is ever entered), bank transfer or cash on
+  delivery; a one-of-a-kind piece is marked sold and cannot be bought twice
+- order confirmation and tracking, collection (donate) requests with photos, status and a
+  simulated Collection App sync log, event registration, FAQ, contact, and a lookup page
+  for any request number (`#/ar/track`)
+- demo state lives in `localStorage`; "simulate next stage" buttons stand in for the
+  operator until the admin panel exists
+
+Next steps: role-based admin (orders, collection requests, products and stock,
+integrations with simulated RT-CMS / Collection App), entrepreneurs and user account.
 
 ## How it is put together
 

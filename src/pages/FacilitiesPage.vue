@@ -26,7 +26,7 @@ const POINTS = [1, 2, 3]
     </div>
   </section>
 
-  <section class="band sccp" aria-labelledby="sccp-title">
+  <section id="sccp" class="band sccp" aria-labelledby="sccp-title">
     <WaveEdge :variant="2" class="band-edge text-sea-900" />
     <div class="container-page grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-20 lg:py-24">
       <div>

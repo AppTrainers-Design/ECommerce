@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Check, Plus } from 'lucide-vue-next'
+import { Check, Minus, Plus } from 'lucide-vue-next'
 import type { Product } from '@/data/products'
 import { strataSteps } from '@/data/materials'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCart } from '@/stores/useCart'
 import { useToast } from '@/stores/useToast'
+import { detailsOf } from '@/data/details'
 
 interface Props {
   product: Product
@@ -13,19 +14,22 @@ interface Props {
 const props = defineProps<Props>()
 
 const { t, tx, price, pct, locale } = useLocalized()
-const { add, canAdd, qtyOf } = useCart()
+const { add, canAdd, qtyOf, available } = useCart()
 const { show } = useToast()
 
 const link = computed(() => `/${locale.value}/product/${props.product.id}`)
 const unique = computed(() => props.product.stock === 1)
 const soldToYou = computed(() => !canAdd(props.product.id))
+const left = computed(() => available(props.product.id))
+const soldOut = computed(() => left.value === 0)
 const steps = computed(() => strataSteps(props.product.materials.length))
 const materialsText = computed(() =>
   props.product.materials.map((m) => `${t(`materials.${m.key}`)} ${pct(m.pct)}`).join(' · '),
 )
 
 function addToCart() {
-  if (add(props.product.id)) show(t('featured.added', { name: tx(props.product.name) }))
+  const firstVariant = detailsOf(props.product.id)?.variants?.[0]?.key
+  if (add(props.product.id, firstVariant)) show(t('featured.added', { name: tx(props.product.name) }))
 }
 </script>
 
@@ -38,8 +42,9 @@ function addToCart() {
         :style="{ objectPosition: product.imagePosition }"
         loading="lazy"
       />
-      <span v-if="unique" class="tile-badge">{{ t('featured.unique') }}</span>
-      <span v-else-if="product.stock <= 4" class="tile-badge">{{ t('featured.left', { n: product.stock - qtyOf(product.id) }) }}</span>
+      <span v-if="soldOut" class="tile-badge is-sold">{{ t('product.soldOut') }}</span>
+      <span v-else-if="unique" class="tile-badge">{{ t('featured.unique') }}</span>
+      <span v-else-if="left <= 4" class="tile-badge">{{ t('featured.left', { n: left - qtyOf(product.id) }) }}</span>
     </RouterLink>
 
     <h3 class="tile-name">
@@ -63,10 +68,11 @@ function addToCart() {
         type="button"
         class="tile-add"
         :disabled="soldToYou"
-        :aria-label="soldToYou ? t('featured.inCart') : t('featured.addAria', { name: tx(product.name) })"
+        :aria-label="soldOut ? t('product.soldOut') : soldToYou ? t('featured.inCart') : t('featured.addAria', { name: tx(product.name) })"
         @click="addToCart"
       >
-        <Check v-if="soldToYou" class="size-[18px]" aria-hidden="true" />
+        <Check v-if="soldToYou && !soldOut" class="size-[18px]" aria-hidden="true" />
+        <Minus v-else-if="soldOut" class="size-[18px]" aria-hidden="true" />
         <Plus v-else class="size-5" aria-hidden="true" />
       </button>
     </div>
@@ -107,6 +113,10 @@ function addToCart() {
   font-size: 12.5px;
   font-weight: 600;
   box-shadow: var(--shadow-depth-1);
+}
+.tile-badge.is-sold {
+  background: var(--color-sea-900);
+  color: #fff;
 }
 .tile-name {
   margin-top: 16px;

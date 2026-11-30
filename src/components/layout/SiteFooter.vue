@@ -37,11 +37,12 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'footer.colServices',
     links: [
-      { label: 'donate', section: 'donate' },
-      { label: 'training', section: 'events' },
-      { label: 'impact', section: 'impact' },
+      { label: 'donate', route: 'donate' },
+      { label: 'track', route: 'track' },
+      { label: 'training', route: 'training' },
       { label: 'collection-points', route: 'collection-points' },
       { label: 'faq', route: 'faq' },
+      { label: 'contact', route: 'contact' },
     ],
   },
 ]

@@ -59,7 +59,7 @@ watch(
       </nav>
 
       <div class="flex items-center gap-1 sm:gap-2">
-        <RouterLink :to="to('search')" class="tool search-tool" :aria-label="t('a11y.search')">
+        <RouterLink :to="to('market')" class="tool search-tool" :aria-label="t('a11y.search')">
           <Search class="size-[21px]" aria-hidden="true" />
         </RouterLink>
         <RouterLink :to="switchTarget" class="tool lang" :lang="otherLocale" :aria-label="t('lang.switchName')">

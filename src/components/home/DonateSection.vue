@@ -27,7 +27,7 @@ const STEPS = ['donate.step1', 'donate.step2', 'donate.step3']
             {{ t('donate.cta') }}
             <ArrowRight class="size-5 rtl:-scale-x-100" aria-hidden="true" />
           </RouterLink>
-          <RouterLink :to="`/${locale}/faq`" class="light-link">{{ t('donate.accepted') }}</RouterLink>
+          <RouterLink :to="{ path: `/${locale}/donate`, hash: '#accept' }" class="light-link">{{ t('donate.accepted') }}</RouterLink>
         </div>
         <p class="mt-5 text-[14px] text-sand-200">{{ t('donate.acceptedList') }}</p>
         <p class="mt-2 text-[14px] text-sand-200">{{ t('donate.sccp') }}</p>

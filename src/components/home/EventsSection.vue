@@ -42,7 +42,7 @@ const { t, tx, date, num, locale } = useLocalized()
           <p class="ev-seats" :class="{ 'is-low': e.seatsLeft !== null && e.seatsLeft <= 3 }">
             {{ e.seatsLeft === null ? t('events.open') : t('events.seats', { n: e.seatsLeft }) }}
           </p>
-          <RouterLink :to="`/${locale}/training/${e.id}`" class="ev-register">{{ t('events.register') }}</RouterLink>
+          <RouterLink :to="{ path: `/${locale}/training`, query: { event: e.id } }" class="ev-register">{{ t('events.register') }}</RouterLink>
         </li>
       </ol>
     </div>
