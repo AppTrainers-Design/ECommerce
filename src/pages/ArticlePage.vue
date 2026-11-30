@@ -75,7 +75,7 @@ async function copyLink() {
 
     <section class="band bg-sand-100" aria-labelledby="related-title">
       <WaveEdge :variant="1" class="band-edge text-sand-100" />
-      <div class="container-page py-16 lg:py-20">
+      <div class="container-page pt-16 pb-24 lg:pt-20 lg:pb-28">
         <h2 id="related-title" class="h-sub">{{ t('article.related') }}</h2>
         <div class="cards">
           <NewsCard v-for="n in related" :key="n.id" :item="n" />

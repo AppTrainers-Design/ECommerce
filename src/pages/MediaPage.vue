@@ -46,7 +46,7 @@ const showFilms = computed(() => tab.value === 'all' || tab.value === 'films')
 
   <section class="band bg-sand-100">
     <WaveEdge :variant="0" class="band-edge text-sand-100" />
-    <div class="container-page py-16 lg:py-20">
+    <div class="container-page pt-16 pb-24 lg:pt-20 lg:pb-28">
       <div class="tabs" role="group" :aria-label="t('mediaPage.filterAria')">
         <button
           v-for="x in TABS"

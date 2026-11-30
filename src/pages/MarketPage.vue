@@ -106,7 +106,7 @@ function clear() {
 
   <section class="band bg-sand-100" :aria-label="t('marketPage.filtersAria')">
     <WaveEdge :variant="2" class="band-edge text-sand-100" />
-    <div class="container-page py-14 lg:py-16">
+    <div class="container-page pt-14 pb-24 lg:pt-16 lg:pb-28">
       <div class="depts" role="group" :aria-label="t('market.departments')">
         <button type="button" class="dept" :class="{ 'is-on': !cat }" :aria-pressed="!cat" @click="cat = ''">
           {{ t('marketPage.all') }}
