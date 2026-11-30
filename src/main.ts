@@ -1,0 +1,9 @@
+import { createApp } from 'vue'
+import '@fontsource-variable/kufam'
+import '@fontsource-variable/readex-pro'
+import './styles/main.css'
+import App from './App.vue'
+import { router } from './router'
+import { i18n } from './i18n'
+
+createApp(App).use(i18n).use(router).mount('#app')

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  header.site { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark { width: 38px; height: 50px; }
+  .brand-name { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name strong { font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--sea); }
+  .brand-name span { font-size: 12.5px; color: var(--lagoon-700); font-weight: 500; }
+  nav.main { display: flex; gap: 34px; font-size: 16px; font-weight: 500; }
+  nav.main a.active { color: var(--sea); box-shadow: inset 0 -3px 0 var(--sand-400); padding-bottom: 6px; }
+  nav.main a { color: rgba(15, 76, 92, .78); padding-bottom: 6px; }
+  .tools { display: flex; align-items: center; gap: 22px; color: var(--sea); font-weight: 600; font-size: 15px; }
+  .cart { position: relative; display: flex; align-items: center; gap: 8px; }
+  .cart .count { position: absolute; top: -8px; left: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--sea); color: #fff; font-size: 11.5px; display: grid; place-items: center; }
+
+  .hero { position: relative; height: 660px; padding: 22px 64px 0; display: grid; grid-template-columns: 1fr 470px; gap: 72px; }
+  .copy { padding-top: 34px; }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 15.5px; font-weight: 600; color: var(--lagoon-700); }
+  .kicker i { display: inline-flex; flex-direction: column; gap: 2px; }
+  .kicker i b { display: block; width: 26px; height: 4px; border-radius: 2px; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 1.2; margin-top: 16px; color: var(--sea); }
+  h1 .poured { position: relative; z-index: 0; white-space: nowrap; }
+  h1 .poured::after { content: ''; position: absolute; inset: 58% -6px 2% -6px; background: var(--sand); z-index: -1; border-radius: 3px; }
+  .lede { margin-top: 16px; font-size: 18.5px; line-height: 1.75; color: rgba(15, 76, 92, .84); max-width: 620px; }
+  .act { margin-top: 26px; display: flex; gap: 14px; align-items: center; }
+  .search { width: 430px; height: 60px; border: 1.5px solid rgba(15, 76, 92, .22); background: #fff; border-radius: 6px; display: flex; align-items: center; gap: 12px; padding: 0 18px; color: rgba(15, 76, 92, .55); font-size: 16.5px; }
+  .cta { height: 60px; padding: 0 34px; background: var(--coral); color: #fff; border-radius: 6px; font-size: 19.5px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .second { margin-top: 14px; font-size: 16px; color: var(--lagoon-700); font-weight: 600; }
+  .second u { text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .facts { margin-top: 26px; display: flex; gap: 0; align-items: stretch; }
+  .fact { padding-inline-end: 34px; margin-inline-end: 34px; border-inline-end: 1.5px solid var(--sand-400); }
+  .fact:last-child { border: 0; }
+  .fact strong { font-family: var(--display); font-weight: 800; font-size: 27px; display: block; }
+  .fact span { font-size: 14.5px; color: rgba(15, 76, 92, .75); }
+  .synthetic { margin-top: 8px; font-size: 12px; color: rgba(15, 76, 92, .55); }
+
+  .vessel-wrap { position: relative; padding-top: 10px; }
+  .vessel { position: relative; width: 470px; height: 620px; border-radius: 235px 235px 26px 26px; overflow: hidden; background: var(--sand-100); box-shadow: 0 0 0 1.5px rgba(15, 76, 92, .16), inset 0 0 0 6px rgba(255, 255, 255, .35); }
+  .vessel img { position: absolute; inset: 0 0 auto 0; width: 100%; height: 66%; object-fit: cover; object-position: 50% 35%; }
+  .vessel svg.strata { position: absolute; left: 0; bottom: 0; width: 470px; height: 300px; }
+  .layer-label { position: absolute; right: 26px; font-size: 14px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+  .layer-label em { font-style: normal; font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .chip { position: absolute; top: 286px; left: -64px; width: 262px; background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 18px 40px -18px rgba(10, 53, 64, .45), 0 0 0 1px rgba(15, 76, 92, .08); }
+  .chip .name { font-family: var(--display); font-weight: 800; font-size: 19px; }
+  .chip .from { font-size: 13px; color: rgba(15, 76, 92, .7); margin-top: 4px; }
+  .chip .row { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .chip .price { font-family: var(--display); font-weight: 800; font-size: 20px; white-space: nowrap; }
+  .chip .price small { font-family: var(--text); font-weight: 500; font-size: 13px; }
+  .chip .one { white-space: nowrap; font-size: 12.5px; font-weight: 600; background: var(--sand); padding: 4px 9px; border-radius: 4px; }
+  .pager { position: absolute; bottom: -2px; left: 0; display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--sea); }
+
+  .doors { position: absolute; left: 0; right: 0; top: 772px; height: 300px; }
+  .doors svg { position: absolute; inset: 0; width: 1440px; height: 300px; }
+  .door { position: absolute; right: 64px; left: 64px; display: flex; align-items: center; gap: 22px; }
+  .door strong { font-family: var(--display); font-weight: 800; font-size: 24px; }
+  .door span { font-size: 15px; }
+  .door .go { margin-inline-start: auto; display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 15px; }
+  .door .thumbs { display: flex; gap: 6px; }
+  .door .thumbs img { width: 46px; height: 34px; object-fit: cover; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="ribbon"><b>نموذج تجريبي</b> لأغراض تقييم العرض الفني · البيانات والصور تمثيلية</div>
+<header class="site">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 38 50"><path d="M3 18a16 16 0 0 1 32 0v27a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="none" stroke="#0F4C5C" stroke-width="2.2"/><path d="M4.2 34c6-3 11 2 17-1s8-1 12.6-.5V45a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2Z" fill="#1E8A8A"/><path d="M4.2 41c7-2 12 1.5 18-.5s8-.5 11.6 0V45a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2Z" fill="#0F4C5C"/><path d="M4.2 28c7-2 12 2 17 0s9-1 12.6 0v5c-5-1-8 2-13 1s-11-1-16.6 1Z" fill="#D4BC94"/></svg>
+    <div class="brand-name"><strong>المركز الإبداعي للاقتصاد الدائري</strong><span>العقبة · CCEC</span></div>
+  </div>
+  <nav class="main">
+    <a class="active">السوق</a><a>الورش</a><a>تبرّع واجمع</a><a>التدريب والفعاليات</a><a>أثرنا</a><a>عن المركز</a>
+  </nav>
+  <div class="tools">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>EN</span>
+    <span class="cart"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count">2</span></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="copy">
+    <div class="kicker"><i><b style="background:#D4BC94"></b><b style="background:#1E8A8A"></b><b style="background:#0F4C5C"></b></i>سوق المركز · صُنع في العقبة</div>
+    <h1>قطعٌ فريدة صُنعت<br>في العقبة من <span class="poured">موادّ مُستعادة</span></h1>
+    <p class="lede">أثاث وإنارة ومنسوجات وخزف أعادت ورش المركز السبع صنعها. لكل قطعة سجلّ يبيّن من أين جاءت مادتها، وكم وفّرت على البيئة.</p>
+    <div class="act">
+      <div class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ابحث: كرسي، مصباح، حقيبة…</div>
+      <a class="cta">تسوّق الآن <svg class="ico" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="second"><u>عندك موادّ لا تحتاجها؟ اطلب جمعها من باب بيتك</u></p>
+    <div class="facts">
+      <div class="fact"><strong>312</strong><span>قطعة متاحة الآن</span></div>
+      <div class="fact"><strong>7</strong><span>ورش متخصّصة</span></div>
+      <div class="fact"><strong>18.4 طن</strong><span>موادّ حُوِّلت عن المكبّ</span></div>
+    </div>
+    <p class="synthetic">أرقام تجريبية للعرض · المصدر: نظام الرصد الكربوني RT-CMS</p>
+  </div>
+
+  <div class="vessel-wrap">
+    <div class="vessel">
+      <img src="../../../public/images/prod-sail-lamp.webp" alt="">
+      <svg class="strata" viewBox="0 0 470 300" preserveAspectRatio="none">
+        <path d="M0 74 C80 52 150 92 240 70 S390 50 470 72 V300 H0Z" fill="#D4BC94"/>
+        <path d="M0 122 C90 108 170 140 250 118 S400 104 470 124 V300 H0Z" fill="#1E8A8A"/>
+        <path d="M0 196 C70 176 160 214 240 190 S390 178 470 198 V300 H0Z" fill="#0F4C5C"/>
+      </svg>
+      <div class="layer-label" style="bottom:192px;color:#0F4C5C">نحاس مُستعاد <em>15%</em></div>
+      <div class="layer-label" style="bottom:128px;color:#fff">قماش أشرعة <em>30%</em></div>
+      <div class="layer-label" style="bottom:46px;color:#fff">خشب نخيل مُستعاد <em>55%</em></div>
+    </div>
+    <div class="chip">
+      <div class="name">مصباح «شراع»</div>
+      <div class="from">ورشة الأثاث والنجارة</div>
+      <div class="row"><span class="price">38.000 <small>د.أ</small></span><span class="one">قطعة واحدة فقط</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="doors">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M0 18 C260 0 520 34 760 16 S1200 2 1440 20 V300 H0Z" fill="#E9DCC6"/>
+    <path d="M0 78 C300 62 560 96 820 76 S1240 64 1440 82 V300 H0Z" fill="#D4BC94"/>
+    <path d="M0 136 C240 120 600 154 860 134 S1260 122 1440 140 V300 H0Z" fill="#1E8A8A"/>
+  </svg>
+  <div class="door" style="top:30px;color:#0F4C5C"><strong>الأثاث</strong><span>86 قطعة</span><span class="thumbs"><img src="../../../public/images/prod-pallet-sofa.webp"><img src="../../../public/images/prod-pallet-bench.webp"><img src="../../../public/images/mat-pallets.webp"></span><span class="go">ادخل القسم ←</span></div>
+  <div class="door" style="top:90px;color:#0A3540"><strong>الإنارة</strong><span>42 قطعة</span><span class="thumbs"><img src="../../../public/images/prod-camera-lamp.webp"><img src="../../../public/images/prod-sail-lamp.webp"></span><span class="go">ادخل القسم ←</span></div>
+</section>
+</body>
+</html>

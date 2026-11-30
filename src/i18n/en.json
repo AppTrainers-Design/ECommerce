@@ -1,0 +1,168 @@
+{
+  "ribbon": {
+    "label": "Prototype",
+    "text": "for technical proposal evaluation · names, prices and photos are illustrative"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "cart": "Cart, {n} items",
+    "search": "Search",
+    "home": "Home page",
+    "prev": "Previous piece",
+    "next": "Next piece",
+    "mainNav": "Main navigation"
+  },
+  "brand": {
+    "name": "Creative Circular Economy Centre",
+    "place": "Aqaba",
+    "short": "CCEC"
+  },
+  "nav": {
+    "market": "Market",
+    "workshops": "Workshops",
+    "donate": "Donate & Collect",
+    "training": "Training & Events",
+    "impact": "Our Impact",
+    "about": "About",
+    "entrepreneurs": "Circular Entrepreneurs",
+    "news": "News & Resources",
+    "contact": "Contact & Visit",
+    "account": "My account",
+    "cart": "Cart",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "product": "Product page",
+    "search": "Search results",
+    "collection-points": "Satellite collection points"
+  },
+  "lang": {
+    "switch": "ع",
+    "switchName": "العربية"
+  },
+  "currency": "JOD",
+  "units": {
+    "kg": "kg",
+    "t": "t"
+  },
+  "hero": {
+    "l1": "One-of-a-kind pieces,",
+    "l2": "made in Aqaba from",
+    "l3": "recovered materials",
+    "lede": "Furniture, lighting, textiles and ceramics remade in the Centre's seven workshops. Every piece carries a record of where its material came from, and what it spared the environment.",
+    "searchLabel": "Search the market",
+    "searchPlaceholder": "Search: chair, lamp, bag…",
+    "cta": "Shop now",
+    "donate": "Materials you no longer need? Request a doorstep collection",
+    "onlyOne": "Only one",
+    "inStock": "{n} in stock",
+    "saved": "Saved {kg} kg from landfill",
+    "madeBy": "Made by",
+    "piece": "{i} of {n}",
+    "composition": "What the piece is made of"
+  },
+  "doors": {
+    "title": "Market departments",
+    "count": "{n} pieces",
+    "enter": "Enter"
+  },
+  "featured": {
+    "title": "New in the market",
+    "lede": "From the latest batch of the Centre's workshops. A one-of-a-kind piece sells once and never returns.",
+    "all": "Browse the whole market",
+    "addAria": "Add {name} to cart",
+    "inCart": "In cart",
+    "added": "{name} added to cart",
+    "unique": "One of a kind",
+    "left": "{n} left",
+    "materialsAria": "Materials: {list}"
+  },
+  "rs": {
+    "title": "Nine ways to keep material in the loop",
+    "lede": "Every piece in the market went through one of these strategies. The marker shows the one behind the piece featured above; pick any station to learn more.",
+    "now": "Featured piece",
+    "example": "From the market",
+    "noExample": "No piece in the market shows this one right now; it is practised in the Centre’s daily work, workshops and events, such as open repair days.",
+    "lineAria": "The nine circular economy strategies"
+  },
+  "impact": {
+    "title": "Impact you can measure",
+    "statement": "To date, the Centre’s workshops have diverted {total} of material from landfill, avoiding {co2} of CO2-equivalent emissions and making {pieces} new pieces.",
+    "source": "Source: Real-Time Carbon Monitoring System (RT-CMS) · last synced today 09:40",
+    "honest": "Figures appear exactly as RT-CMS verifies them; the site never calculates or alters them.",
+    "synthetic": "Sample data for the demo",
+    "showTable": "Show as table",
+    "hideTable": "Hide table",
+    "colMaterial": "Material",
+    "colTonnes": "Amount (t)",
+    "colShare": "Share",
+    "chartAria": "Material diverted from landfill by type, {total} t in total",
+    "legend": "By material type",
+    "more": "Full impact dashboard",
+    "totalCaption": "diverted from landfill",
+    "hint": "Hover or focus a layer to see its details"
+  },
+  "workshops": {
+    "title": "Seven workshops, a skilled hand for every material",
+    "lede": "Each workshop takes in one family of materials and is run by Aqaba artisans and trainees.",
+    "takes": "Takes in",
+    "products": "{n} pieces in the market",
+    "indicative": "Workshop names are indicative and will be confirmed during requirements validation.",
+    "all": "All workshops"
+  },
+  "events": {
+    "title": "Learn with us in the workshops",
+    "lede": "Short courses, exhibitions and open repair days. Registration is free unless stated.",
+    "all": "All events",
+    "register": "Register",
+    "seats": "{n} seats left",
+    "open": "Open entry",
+    "training": "Training course",
+    "exhibition": "Exhibition",
+    "community": "Community event"
+  },
+  "donate": {
+    "title": "Materials you no longer need? We collect from your door",
+    "lede": "Old furniture, fabrics, glass, broken devices… tell us what you have and we will schedule a pickup. Every request gets a number you can use to follow where your materials end up.",
+    "step1": "Request a pickup and describe your materials",
+    "step2": "We collect at your door on the agreed day",
+    "step3": "Follow their impact with your request number",
+    "cta": "Request a collection",
+    "accepted": "What we accept",
+    "acceptedList": "Wood · Fabrics · Glass · Metals · Electronics · Clean plastics",
+    "sccp": "Coming soon: three satellite collection points across Aqaba."
+  },
+  "footer": {
+    "about": "The Creative Circular Economy Centre's platform in Aqaba: a marketplace for remade products, material collection services, training and entrepreneurship.",
+    "colMarket": "Market",
+    "colCentre": "The Centre",
+    "colServices": "Services",
+    "colContact": "Contact",
+    "address": "Creative Circular Economy Centre, Aqaba, Jordan",
+    "hours": "Saturday to Thursday, 9 am to 5 pm",
+    "owned": "Owned by",
+    "implemented": "Implemented by",
+    "funded": "Funded by",
+    "aseza": "Aqaba Special Economic Zone Authority",
+    "undp": "United Nations Development Programme",
+    "eu": "European Union",
+    "logoSlot": "Official logo goes here",
+    "demo": "A prototype prepared for technical proposal evaluation; not the Centre's official website. Names, prices and figures are illustrative.",
+    "credits": "Photos from Unsplash; sources listed in the CREDITS file.",
+    "contactNote": "placeholder phone and email"
+  },
+  "soon": {
+    "title": "{section} is being built",
+    "body": "This page belongs to the next step of the demo. The home page is ready for review now.",
+    "home": "Back to the home page"
+  },
+  "materials": {
+    "wood": "Wood",
+    "glass": "Glass",
+    "plastic": "Plastic",
+    "textile": "Textiles",
+    "metal": "Metals",
+    "electronic": "Electronics"
+  }
+}

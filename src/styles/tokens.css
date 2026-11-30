@@ -1,0 +1,41 @@
+/*
+ * CCEC demo — design tokens (provisional identity "Red Sea & Desert").
+ * This file is the single swap point: when the approved CCEC brand package
+ * arrives, replace the values below and the whole site follows.
+ * `static` emits every variable, including those referenced only from inline styles.
+ */
+@theme static {
+  /* Ground and place strata (page scale) */
+  --color-paper: #FBF8F3;
+  --color-sand-50: #F7F1E6;
+  --color-sand-100: #F3EADB;
+  --color-sand-200: #E9DCC6; /* pinned "sand" */
+  --color-sand-400: #D4BC94;
+  --color-ochre-500: #C09662;
+  --color-ochre-700: #8C6435; /* ochre text on paper, 4.9:1 */
+  --color-lagoon-500: #1E8A8A; /* pinned "lagoon": fills, icons, large text */
+  --color-lagoon-600: #187878; /* lagoon fill carrying white text, 5.1:1 */
+  --color-lagoon-700: #176B6B; /* lagoon text on paper, 5.9:1 */
+  --color-sea-800: #0F4C5C; /* pinned "deep sea": ink */
+  --color-sea-900: #0A3540;
+  --color-sea-950: #051E25; /* deepest stratum only */
+  --color-coral-500: #E2725B; /* pinned "coral": the one live action */
+  --color-coral-600: #C2523A; /* coral hover / pressed */
+
+  /* Strata steps, coloured by depth (src/data/materials.ts). Derived from the pinned hues;
+     adjacent pairs pass the dataviz CVD and normal-vision checks on paper. */
+  --color-ochre-600: #B88A52;
+  --color-lagoon-200: #82C0BA;
+  --color-sand-150: #EDE2CD;
+
+  --font-display: "Kufam Variable", "Readex Pro Variable", system-ui, sans-serif;
+  --font-sans: "Readex Pro Variable", system-ui, sans-serif;
+
+  /* One depth scale, 0–4. Deeper strata sit lower and cast longer. */
+  --shadow-depth-1: 0 1px 2px rgb(10 53 64 / 0.08), 0 2px 6px -2px rgb(10 53 64 / 0.1);
+  --shadow-depth-2: 0 6px 16px -8px rgb(10 53 64 / 0.3);
+  --shadow-depth-3: 0 14px 30px -14px rgb(10 53 64 / 0.4);
+  --shadow-depth-4: 0 24px 48px -20px rgb(10 53 64 / 0.5);
+
+  --ease-pour: cubic-bezier(0.16, 1, 0.3, 1);
+}

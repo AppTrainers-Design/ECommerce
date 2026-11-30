@@ -1,0 +1,53 @@
+# CCEC Aqaba — tender demo
+
+A lightweight, bilingual (Arabic RTL / English LTR) prototype of the website and
+e-commerce marketplace for the **Creative Circular Economy Centre (CCEC)** in Aqaba,
+prepared to support the technical proposal for the UNDP RFP. It is a demo, not the
+official site: names, prices, figures and photos are illustrative.
+
+## Live demo
+
+Every push to `main` builds and deploys the site with GitHub Actions
+(`.github/workflows/deploy.yml`) to GitHub Pages:
+
+- Arabic: https://apptrainers-design.github.io/ECommerce/#/ar
+- English: https://apptrainers-design.github.io/ECommerce/#/en
+
+One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173/#/ar  (English: #/en)
+npm run build      # static site in dist/
+npm run preview    # serve the built site at http://localhost:4173
+```
+
+## Status
+
+**Step 1 — design gate (done):** scaffold, design tokens, site shell (demo ribbon,
+header, footer) and the full Home page in Arabic and English. Every other link opens
+a "coming soon" page on purpose.
+
+Next steps (after design approval): marketplace, product page with QR traceability,
+cart and checkout, donate-and-collect request, impact page, role-based admin with
+simulated Collection App / RT-CMS integrations, then GitHub Pages deployment.
+
+## How it is put together
+
+- **Vite + Vue 3** (`<script setup lang="ts">`), **vue-router** with hash history (deep
+  links never 404 on GitHub Pages), **vue-i18n** (`src/i18n/ar.json`, `en.json`).
+- **Tailwind CSS v4**. The provisional brand lives in one file,
+  `src/styles/tokens.css`: swap its values when the approved CCEC identity arrives.
+- **No backend.** Seed content is in `src/data/*.ts`; demo state (cart) is kept in
+  `localStorage` (`src/stores/`).
+- Fonts are self-hosted (`@fontsource-variable/kufam`, `@fontsource-variable/readex-pro`).
+- Design records: `PRODUCT.md` (product truth), `DESIGN.md` (visual system),
+  `.impeccable/` (direction contract, decision comps, review screenshots).
+
+## Assets to replace before any real use
+
+- `public/images/*` — representative Unsplash photos (see `CREDITS.md`).
+- `public/logos/*.svg` — placeholders for the official ASEZA, UNDP and EU logos
+  (keep the file names).
