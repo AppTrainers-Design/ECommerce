@@ -32,6 +32,7 @@ const POINTS = [1, 2, 3]
       <div>
         <h2 id="sccp-title" class="h-section text-white">{{ t('facilitiesPage.sccpTitle') }}</h2>
         <p class="mt-4 max-w-[60ch] text-[16.5px] leading-8 text-sand-200">{{ t('facilitiesPage.sccpLede') }}</p>
+        <p class="mt-3 max-w-[60ch] text-[15px] leading-7 text-sand-200"><b class="text-white">{{ t('facilitiesPage.futureTitle') }}</b> {{ t('facilitiesPage.future') }}</p>
         <ol class="points">
           <li v-for="n in POINTS" :key="n">
             <span class="pt-n" aria-hidden="true">{{ n }}</span>

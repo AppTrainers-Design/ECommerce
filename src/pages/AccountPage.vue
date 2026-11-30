@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, watch } from 'vue'
-import { ArrowRight, LogOut, ShieldCheck } from 'lucide-vue-next'
+import { ArrowRight, LogOut, Mail, MessageSquare, ShieldCheck } from 'lucide-vue-next'
 import PageHero from '@/components/ui/PageHero.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import StatusChip from '@/admin/StatusChip.vue'
@@ -8,6 +8,7 @@ import { useLocalized } from '@/composables/useLocalized'
 import { ACCOUNT_CODE, useAccount } from '@/stores/useAccount'
 import { useBookings, useCollections, useOrders, useRegistrations } from '@/stores/useRequests'
 import { useToast } from '@/stores/useToast'
+import { useNotifications } from '@/stores/useNotifications'
 import { productById } from '@/data/products'
 import { detailsOf, AREAS } from '@/data/details'
 import { EVENTS } from '@/data/events'
@@ -52,12 +53,24 @@ const kgBought = computed(() => myOrders.value.reduce((s, o) => s + o.lines.redu
 const co2Bought = computed(() => myOrders.value.reduce((s, o) => s + o.lines.reduce((x, l) => x + (detailsOf(l.id)?.co2Kg ?? 0) * l.qty, 0), 0))
 const kgDonated = computed(() => myCollections.value.reduce((s, c) => s + (c.weightKg ?? 0), 0))
 
-type Tab = 'overview' | 'orders' | 'collections' | 'activities' | 'profile'
+const { notes } = useNotifications()
+const myNotes = computed(() => [...notes.value].reverse())
+const noteText = (n: (typeof notes.value)[number]) => t(`notes.${n.key}`, { ...n.params, ref: n.ref, status: n.params.status ? t(n.params.status) : '' })
+const noteLink = (ref: string) =>
+  ref.includes('-ORD-') ? `/${locale.value}/order/${ref}` : ref.includes('-COL-') ? `/${locale.value}/donate/${ref}` : `/${locale.value}/account`
+const two = (n: number) => String(n).padStart(2, '0')
+const stamp = (iso: string) => {
+  const d = new Date(iso)
+  return `${two(d.getDate())}/${two(d.getMonth() + 1)} · ${two(d.getHours())}:${two(d.getMinutes())}`
+}
+
+type Tab = 'overview' | 'orders' | 'collections' | 'activities' | 'notes' | 'profile'
 const TABS: { key: Tab; label: string }[] = [
   { key: 'overview', label: 'account.tabOverview' },
   { key: 'orders', label: 'account.tabOrders' },
   { key: 'collections', label: 'account.tabCollections' },
   { key: 'activities', label: 'account.tabActivities' },
+  { key: 'notes', label: 'account.tabNotes' },
   { key: 'profile', label: 'account.tabProfile' },
 ]
 const tab = ref<Tab>('overview')
@@ -234,6 +247,19 @@ function saveProfile() {
             </div>
           </div>
 
+          <!-- notifications -->
+          <div v-else-if="tab === 'notes'">
+            <ul v-if="myNotes.length" class="notes">
+              <li v-for="(n, i) in myNotes" :key="i">
+                <component :is="n.channel === 'email' ? Mail : MessageSquare" class="size-[18px] shrink-0 text-lagoon-700" aria-hidden="true" />
+                <RouterLink :to="noteLink(n.ref)" class="min-w-0">{{ noteText(n) }}</RouterLink>
+                <time dir="ltr">{{ stamp(n.at) }}</time>
+              </li>
+            </ul>
+            <p v-else class="empty">{{ t('account.empty') }}</p>
+            <p class="f-hint mt-4">{{ t('account.notesNote') }}</p>
+          </div>
+
           <!-- profile -->
           <form v-else class="f-grid" @submit.prevent="saveProfile">
             <div class="f-row">
@@ -390,6 +416,32 @@ a.row:hover {
 }
 .thumbs img + img {
   margin-inline-start: -12px;
+}
+.notes {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgb(15 76 92 / 0.12);
+}
+.notes li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid rgb(15 76 92 / 0.12);
+  font-size: 14.5px;
+}
+.notes a {
+  color: var(--color-sea-800);
+  text-decoration: none;
+}
+.notes a:hover {
+  text-decoration: underline;
+}
+.notes time {
+  font-size: 12.5px;
+  color: rgb(15 76 92 / 0.7);
+  font-variant-numeric: tabular-nums;
 }
 .empty {
   color: rgb(15 76 92 / 0.8);

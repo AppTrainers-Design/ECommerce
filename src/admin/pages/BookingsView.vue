@@ -11,7 +11,7 @@ import { FACILITIES } from '@/data/facilities'
 import { EVENTS } from '@/data/events'
 
 const { t, tx, date } = useLocalized()
-const { can } = useAdmin()
+const { can, role } = useAdmin()
 const { bookings, decide } = useBookings()
 const { registrations } = useRegistrations()
 const manage = computed(() => can('bookings.manage'))
@@ -56,8 +56,8 @@ const regCols = computed<Column<Registration>[]>(() => [
       <template #cell-status="{ row }"><StatusChip :tone="tone(row.status)" :label="t(`admin.bookings.${row.status ?? 'pending'}`)" /></template>
       <template #cell-actions="{ row }">
         <span v-if="manage && (row.status ?? 'pending') === 'pending'" class="acts">
-          <button type="button" class="mini is-ok" @click="decide(row.ref, 'confirmed')">{{ t('admin.bookings.confirm') }}</button>
-          <button type="button" class="mini" @click="decide(row.ref, 'declined')">{{ t('admin.bookings.decline') }}</button>
+          <button type="button" class="mini is-ok" @click="decide(row.ref, 'confirmed', role ?? 'operator')">{{ t('admin.bookings.confirm') }}</button>
+          <button type="button" class="mini" @click="decide(row.ref, 'declined', role ?? 'operator')">{{ t('admin.bookings.decline') }}</button>
         </span>
       </template>
     </DataTable>

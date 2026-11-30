@@ -7,6 +7,7 @@ import QrCode from '@/components/ui/QrCode.vue'
 import QtyStepper from '@/components/ui/QtyStepper.vue'
 import TraceTimeline from '@/components/ui/TraceTimeline.vue'
 import ProductTile from '@/components/home/ProductTile.vue'
+import ShareRow from '@/components/ui/ShareRow.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useCart } from '@/stores/useCart'
 import { useEntrepreneurs } from '@/composables/useEntrepreneurs'
@@ -169,6 +170,8 @@ function buy() {
             <p><strong>{{ num(details.co2Kg, 1) }}</strong> {{ t('product.co2') }}</p>
             <p class="verified">{{ t('product.verified') }}</p>
           </div>
+
+          <ShareRow :title="tx(product.name)" class="mt-6" />
 
           <h2 class="block-title">{{ t('product.details') }}</h2>
           <dl class="dl">

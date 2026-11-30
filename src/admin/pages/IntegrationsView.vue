@@ -5,6 +5,7 @@ import AdminPage from '../AdminPage.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useAdmin, useIntegrations, type IntegrationKey } from '@/stores/useAdmin'
 import { useCollections } from '@/stores/useRequests'
+import { useNotifications } from '@/stores/useNotifications'
 import { IMPACT, TOTAL_DIVERTED } from '@/data/impact'
 
 const { t } = useLocalized()
@@ -12,6 +13,9 @@ const { role, can } = useAdmin()
 const { integrationSync, touch } = useIntegrations()
 const { collections } = useCollections()
 const manage = computed(() => can('integrations.manage'))
+const { notes } = useNotifications()
+const outbox = computed(() => [...notes.value].reverse().slice(0, 6))
+const noteText = (n: (typeof notes.value)[number]) => t(`notes.${n.key}`, { ...n.params, ref: n.ref, status: n.params.status ? t(n.params.status) : '' })
 
 const LIST: { key: IntegrationKey; title: string; text: string; endpoint: string }[] = [
   { key: 'collectionApp', title: 'admin.integrations.collectionApp', text: 'admin.integrations.collectionAppText', endpoint: 'POST /api/v1/collection-requests/sync' },
@@ -79,6 +83,17 @@ const clock = (iso: string) => {
         </p>
         <button v-if="manage" type="button" class="btn-line mt-3" @click="test(i.key)">{{ t('admin.integrations.test') }}</button>
 
+        <div v-if="i.key === 'notify'" class="outbox">
+          <p class="lbl">{{ t('admin.integrations.outbox') }}</p>
+          <ul v-if="outbox.length">
+            <li v-for="(n, j) in outbox" :key="j">
+              <span class="ch" dir="ltr">{{ n.channel.toUpperCase() }}</span>
+              <span class="min-w-0">{{ noteText(n) }}</span>
+              <time dir="ltr">{{ clock(n.at) }}</time>
+            </li>
+          </ul>
+          <p v-else class="text-[13px] text-sea-800/70">{{ t('admin.integrations.outboxEmpty') }}</p>
+        </div>
         <div v-if="results[i.key]" class="result" role="status">
           <p class="ok"><CheckCircle2 class="size-[18px]" aria-hidden="true" /> {{ t('admin.integrations.ok') }}</p>
           <p class="lbl">{{ t('admin.integrations.request') }}</p>
@@ -148,6 +163,32 @@ code {
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--color-sand-100);
+}
+.outbox {
+  margin-top: 14px;
+}
+.outbox ul {
+  margin-top: 6px;
+  display: grid;
+  gap: 6px;
+}
+.outbox li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+}
+.ch {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-sand-150);
+  font-size: 11px;
+  font-weight: 700;
+}
+.outbox time {
+  font-size: 12px;
+  color: rgb(15 76 92 / 0.7);
 }
 .result {
   margin-top: 16px;

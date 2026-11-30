@@ -3,10 +3,26 @@ import BrandMark from './BrandMark.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useSectionLink } from '@/composables/useSectionLink'
+import { ref } from 'vue'
+import { useConsent } from '@/stores/useConsent'
+import { useToast } from '@/stores/useToast'
 
 const { t, locale } = useLocalized()
 const to = (section: string) => `/${locale.value}/${section}`
 const { href, go } = useSectionLink()
+
+// newsletter sign-up (RFP 3.5.6 g); demo: kept in this browser
+const { subscribe } = useConsent()
+const { show } = useToast()
+const email = ref('')
+const emailErr = ref(false)
+function join() {
+  emailErr.value = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
+  if (emailErr.value) return
+  subscribe(email.value.trim())
+  email.value = ''
+  show(t('footer.subscribed'))
+}
 
 /** `section` jumps to a part of the home page; `route` opens a page of its own. */
 interface FooterLink {
@@ -19,6 +35,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: 'footer.colCentre',
     links: [
       { label: 'about', route: 'about' },
+      { label: 'impact', route: 'impact' },
       { label: 'workshops', route: 'workshops' },
       { label: 'facilities', route: 'facilities' },
       { label: 'circular', route: 'circular' },
@@ -30,6 +47,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'market', route: 'market' },
       { label: 'entrepreneurs', route: 'entrepreneurs' },
+      { label: 'innovation', route: 'innovation' },
       { label: 'cart', route: 'cart' },
       { label: 'account', route: 'account' },
     ],
@@ -71,6 +89,14 @@ const PARTNERS = [
           <span dir="ltr">+962 3 000 0000 · info@ccec.example</span>
           <span class="text-sand-400"> ({{ t('footer.contactNote') }})</span>
         </address>
+        <form class="news" novalidate @submit.prevent="join">
+          <label for="nl-email" class="text-[13.5px] font-semibold text-sand-400">{{ t('footer.newsletter') }}</label>
+          <div class="news-row">
+            <input id="nl-email" v-model="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" :aria-invalid="emailErr" />
+            <button type="submit">{{ t('footer.subscribe') }}</button>
+          </div>
+          <p v-if="emailErr" class="text-[13px] text-coral-500">{{ t('common.badEmail') }}</p>
+        </form>
       </div>
 
       <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -102,7 +128,11 @@ const PARTNERS = [
     <div class="bg-[#072A33]">
       <div class="container-page flex flex-col gap-2 py-5 text-[12.5px] leading-6 text-sand-200 md:flex-row md:items-center md:justify-between">
         <p>{{ t('footer.demo') }}</p>
-        <p class="shrink-0">{{ t('footer.credits') }}</p>
+        <p class="flex shrink-0 flex-wrap gap-x-4 gap-y-1">
+          <RouterLink :to="to('privacy')" class="underline decoration-white/30 hover:decoration-white">{{ t('nav.privacy') }}</RouterLink>
+          <RouterLink :to="to('guide')" class="underline decoration-white/30 hover:decoration-white">{{ t('guidePage.title') }}</RouterLink>
+          <span>{{ t('footer.credits') }}</span>
+        </p>
       </div>
     </div>
   </footer>
@@ -117,6 +147,42 @@ const PARTNERS = [
 .footer-link:hover {
   color: #fff;
   text-decoration: underline;
+}
+.news {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+}
+.news-row {
+  display: flex;
+  gap: 8px;
+}
+.news-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  font: inherit;
+  font-size: 15px;
+  color: #fff;
+}
+.news-row input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-sand-400);
+}
+.news-row button {
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 6px;
+  background: var(--color-sand-150);
+  color: var(--color-sea-900);
+  font-weight: 700;
+  font-size: 14.5px;
 }
 .logo-slot {
   display: block;

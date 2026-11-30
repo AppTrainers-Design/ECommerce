@@ -17,6 +17,7 @@ const FACTS = [
   { label: 'aboutPage.fModel', value: 'aboutPage.vModel' },
 ]
 const VALUES = [1, 2, 3, 4]
+const OBJECTIVES = [1, 2, 3, 4, 5]
 const PARTNERS = [
   { role: 'footer.owned', name: 'footer.aseza', text: 'aboutPage.asezaText', logo: 'logos/aseza.svg' },
   { role: 'footer.implemented', name: 'footer.undp', text: 'aboutPage.undpText', logo: 'logos/undp.svg' },
@@ -66,7 +67,12 @@ const PARTNERS = [
         </div>
       </div>
 
-      <h2 class="h-sub mt-20">{{ t('aboutPage.valuesTitle') }}</h2>
+      <h2 class="h-sub mt-16">{{ t('aboutPage.objectivesTitle') }}</h2>
+      <ol class="objectives">
+        <li v-for="n in OBJECTIVES" :key="n"><span aria-hidden="true">{{ n }}</span>{{ t(`aboutPage.o${n}`) }}</li>
+      </ol>
+
+      <h2 class="h-sub mt-16">{{ t('aboutPage.valuesTitle') }}</h2>
       <ul class="values">
         <li v-for="n in VALUES" :key="n">
           <h3>{{ t(`aboutPage.v${n}t`) }}</h3>
@@ -199,6 +205,30 @@ const PARTNERS = [
   font-weight: 800;
   font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
   line-height: 1.55;
+}
+.objectives {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+.objectives li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.objectives span {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-lagoon-600);
+  color: #fff;
+  font-weight: 700;
 }
 .values {
   margin-top: 22px;

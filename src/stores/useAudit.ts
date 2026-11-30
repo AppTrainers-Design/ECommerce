@@ -1,7 +1,7 @@
 import { persisted } from './persist'
 
 /** Who did it: an admin role, a customer on the public site, or a connected system. */
-export type Actor = 'super' | 'operator' | 'vendor' | 'public' | 'system'
+export type Actor = 'super' | 'operator' | 'staff' | 'vendor' | 'public' | 'system'
 
 export interface AuditEntry {
   at: string

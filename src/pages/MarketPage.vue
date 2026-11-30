@@ -10,6 +10,8 @@ import { PRODUCTS, type Product } from '@/data/products'
 import { CATEGORIES } from '@/data/categories'
 import { WORKSHOPS, workshopByKey } from '@/data/workshops'
 import { RS } from '@/data/rs'
+import { FEATURED } from '@/stores/usePromotions'
+import { productById } from '@/data/products'
 
 type Sort = 'new' | 'low' | 'high' | 'saved'
 
@@ -107,6 +109,21 @@ function clear() {
   <section class="band bg-sand-100" :aria-label="t('marketPage.filtersAria')">
     <WaveEdge :variant="2" class="band-edge text-sand-100" />
     <div class="container-page pt-14 pb-24 lg:pt-16 lg:pb-28">
+      <aside class="featured" aria-labelledby="feat-title">
+        <div class="min-w-0">
+          <h2 id="feat-title" class="font-display text-[20px] font-extrabold">{{ tx(FEATURED.title) }}</h2>
+          <p class="mt-1 text-[15px] leading-7">{{ tx(FEATURED.text) }}</p>
+        </div>
+        <ul class="feat-thumbs">
+          <li v-for="id in FEATURED.products" :key="id">
+            <RouterLink :to="`/${$route.params.locale}/product/${id}`" :aria-label="tx(productById(id)!.name)">
+              <img :src="productById(id)!.image" alt="" />
+            </RouterLink>
+          </li>
+        </ul>
+        <span class="code" dir="ltr">{{ FEATURED.code }}</span>
+      </aside>
+
       <div class="depts" role="group" :aria-label="t('market.departments')">
         <button type="button" class="dept" :class="{ 'is-on': !cat }" :aria-pressed="!cat" @click="cat = ''">
           {{ t('marketPage.all') }}
@@ -206,6 +223,41 @@ function clear() {
 }
 .search input::placeholder {
   color: rgb(15 76 92 / 0.62);
+}
+.featured {
+  margin-bottom: 28px;
+  display: grid;
+  gap: 14px 24px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--color-sea-800);
+  color: #fff;
+}
+@media (width >= 64rem) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+.feat-thumbs {
+  display: flex;
+  gap: 8px;
+}
+.feat-thumbs img {
+  width: 56px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.25);
+}
+.code {
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--color-sand-150);
+  color: var(--color-sea-900);
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 .depts {
   display: flex;

@@ -1,4 +1,5 @@
 import type { L10n } from '@/composables/useLocalized'
+import type { WorkshopKey } from './workshops'
 
 export type EventType = 'training' | 'exhibition' | 'community'
 
@@ -11,6 +12,8 @@ export interface CcecEvent {
   time: L10n
   /** null = open entry */
   seatsLeft: number | null
+  /** the workshop that runs it, when there is one */
+  workshop?: WorkshopKey
 }
 
 export const EVENTS: CcecEvent[] = [
@@ -22,6 +25,7 @@ export const EVENTS: CcecEvent[] = [
     place: { ar: 'ورشة النجارة والأثاث', en: 'Woodwork & furniture workshop' },
     time: { ar: '10:00 – 14:00', en: '10:00 – 14:00' },
     seatsLeft: 6,
+    workshop: 'wood',
   },
   {
     id: 'e-strata-exhibition',
@@ -40,6 +44,7 @@ export const EVENTS: CcecEvent[] = [
     place: { ar: 'ورشة إصلاح الأجهزة', en: 'Device repair workshop' },
     time: { ar: '09:00 – 13:00', en: '09:00 – 13:00' },
     seatsLeft: 14,
+    workshop: 'electronics',
   },
   {
     id: 'e-sailcloth-sewing',
@@ -49,5 +54,6 @@ export const EVENTS: CcecEvent[] = [
     place: { ar: 'ورشة الخياطة والأزياء', en: 'Textiles & fashion workshop' },
     time: { ar: '10:00 – 13:00', en: '10:00 – 13:00' },
     seatsLeft: 3,
+    workshop: 'textiles',
   },
 ]

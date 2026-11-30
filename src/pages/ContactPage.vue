@@ -92,6 +92,15 @@ function again() {
             </dd>
           </div>
         </dl>
+        <figure class="map">
+          <iframe
+            :title="t('contactPage.mapTitle')"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=34.985%2C29.505%2C35.035%2C29.545&amp;layer=mapnik&amp;marker=29.5267%2C35.0078"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+          <figcaption>{{ t('contactPage.mapNote') }}</figcaption>
+        </figure>
         <RouterLink :to="{ path: `/${locale}/facilities`, hash: '#sccp' }" class="link-more mt-4">
           {{ t('contactPage.pointsLink') }}
           <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
@@ -102,6 +111,22 @@ function again() {
 </template>
 
 <style scoped>
+.map {
+  margin-top: 20px;
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(15 76 92 / 0.12);
+}
+.map figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgb(15 76 92 / 0.7);
+}
 .visit {
   margin-top: 14px;
   border-top: 2px solid var(--color-sea-800);

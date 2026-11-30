@@ -14,7 +14,7 @@ import { AREAS } from '@/data/details'
 import { WORKSHOPS, type WorkshopKey } from '@/data/workshops'
 
 const { t, tx, date, num, locale } = useLocalized()
-const { can } = useAdmin()
+const { can, role } = useAdmin()
 const { collections, find, advance } = useCollections()
 const manage = computed(() => can('collections.manage'))
 
@@ -56,9 +56,9 @@ watch(current, (c) => {
 function act() {
   const c = current.value
   if (!c) return
-  if (c.status === 'received') advance(c.ref, { date: slotDate.value, window: slotWindow.value })
-  else if (c.status === 'scheduled') advance(c.ref, { weightKg: Math.max(0, Number(weight.value) || 0) })
-  else if (c.status === 'collected') advance(c.ref, { workshop: workshop.value })
+  if (c.status === 'received') advance(c.ref, { date: slotDate.value, window: slotWindow.value }, role.value ?? 'operator')
+  else if (c.status === 'scheduled') advance(c.ref, { weightKg: Math.max(0, Number(weight.value) || 0) }, role.value ?? 'operator')
+  else if (c.status === 'collected') advance(c.ref, { workshop: workshop.value }, role.value ?? 'operator')
 }
 const actLabel = computed(() =>
   ({ received: t('admin.collections.schedule'), scheduled: t('admin.collections.collect'), collected: t('admin.collections.process'), processed: '' })[current.value?.status ?? 'processed'],

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowRight, CheckCircle2 } from 'lucide-vue-next'
+import { ArrowRight, Calendar, CheckCircle2, List } from 'lucide-vue-next'
 import PageHero from '@/components/ui/PageHero.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import QtyStepper from '@/components/ui/QtyStepper.vue'
@@ -49,6 +49,27 @@ async function submit(e: CcecEvent) {
   open.value = null
 }
 
+// the calendar view: one month grid per month that has events, weeks starting on Sunday
+const view = ref<'list' | 'calendar'>('list')
+const months = computed(() => [...new Set(EVENTS.map((e) => e.date.slice(0, 7)))].sort())
+function cells(ym: string) {
+  const [y, m] = ym.split('-').map(Number)
+  const lead = new Date(y, m - 1, 1).getDay()
+  const days = new Date(y, m, 0).getDate()
+  const out: ({ day: number; iso: string } | null)[] = Array.from({ length: lead }, () => null)
+  for (let d = 1; d <= days; d++) out.push({ day: d, iso: `${ym}-${String(d).padStart(2, '0')}` })
+  return out
+}
+// 3 January 2027 is a Sunday
+const weekdays = computed(() => Array.from({ length: 7 }, (_, i) => date(`2027-01-0${3 + i}`, { weekday: 'short' })))
+async function pick(id: string) {
+  view.value = 'list'
+  type.value = 'all'
+  open.value = id
+  await nextTick()
+  scrollToSection(`ev-${id}`)
+}
+
 onMounted(async () => {
   const id = String(route.query.event ?? '')
   if (EVENTS.some((e) => e.id === id)) {
@@ -65,6 +86,7 @@ onMounted(async () => {
   <section class="band bg-sand-100">
     <WaveEdge :variant="0" class="band-edge text-sand-100" />
     <div class="container-page pt-14 pb-24 lg:pt-16 lg:pb-28">
+      <div class="bar">
       <div class="f-chips" role="group" :aria-label="t('mediaPage.filterAria')">
         <label v-for="x in TYPES" :key="x" class="f-chip">
           <input v-model="type" type="radio" name="etype" :value="x" />
@@ -72,7 +94,34 @@ onMounted(async () => {
         </label>
       </div>
 
-      <ol class="list">
+      <div class="views" role="group" :aria-label="t('trainingPage.view')">
+        <button type="button" :aria-pressed="view === 'list'" :class="{ 'is-on': view === 'list' }" @click="view = 'list'">
+          <List class="size-4" aria-hidden="true" /> {{ t('trainingPage.list') }}
+        </button>
+        <button type="button" :aria-pressed="view === 'calendar'" :class="{ 'is-on': view === 'calendar' }" @click="view = 'calendar'">
+          <Calendar class="size-4" aria-hidden="true" /> {{ t('trainingPage.calendar') }}
+        </button>
+      </div>
+      </div>
+
+      <div v-if="view === 'calendar'" class="months">
+        <section v-for="ym in months" :key="ym" class="month" :aria-label="date(`${ym}-15`, { month: 'long', year: 'numeric' })">
+          <h2 class="h-sub">{{ date(`${ym}-15`, { month: 'long', year: 'numeric' }) }}</h2>
+          <div class="grid7">
+            <span v-for="w in weekdays" :key="w" class="wd">{{ w }}</span>
+            <div v-for="(c, i) in cells(ym)" :key="i" class="cell" :class="{ 'is-empty': !c }">
+              <template v-if="c">
+                <span class="dnum">{{ num(c.day) }}</span>
+                <button v-for="e in list.filter((x) => x.date === c.iso)" :key="e.id" type="button" class="ev-pill" :class="`is-${e.type}`" @click="pick(e.id)">
+                  {{ tx(e.title) }}
+                </button>
+              </template>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <ol v-else class="list">
         <li v-for="e in list" :id="`ev-${e.id}`" :key="e.id" class="ev">
           <div class="ev-row">
             <p class="ev-date">
@@ -143,6 +192,105 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.views {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 1px rgb(15 76 92 / 0.12);
+}
+.views button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.views button.is-on {
+  background: var(--color-sea-800);
+  color: #fff;
+}
+.months {
+  margin-top: 28px;
+  display: grid;
+  gap: 32px;
+}
+@media (width >= 80rem) {
+  .months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.grid7 {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.wd {
+  padding: 4px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgb(15 76 92 / 0.72);
+}
+.cell {
+  min-height: 84px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--color-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cell.is-empty {
+  background: transparent;
+}
+.dnum {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(15 76 92 / 0.75);
+}
+.ev-pill {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--color-lagoon-200);
+  color: var(--color-sea-900);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.ev-pill.is-exhibition {
+  background: var(--color-sand-400);
+}
+.ev-pill.is-community {
+  background: var(--color-ochre-500);
+}
+@media (width < 40rem) {
+  .cell {
+    min-height: 56px;
+    padding: 3px;
+  }
+  .ev-pill {
+    font-size: 0;
+    padding: 0;
+    height: 8px;
+    border-radius: 4px;
+  }
+}
 .list {
   margin-top: 30px;
   border-top: 2px solid var(--color-sea-800);

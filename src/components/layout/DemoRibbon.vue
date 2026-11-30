@@ -14,6 +14,10 @@ const route = useRoute()
       {{ t('ribbon.text') }}
       <template v-if="!route.meta.admin">
         <span aria-hidden="true"> · </span>
+        <RouterLink :to="`/${locale}/guide`" class="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white">
+          {{ t('guidePage.title') }}
+        </RouterLink>
+        <span aria-hidden="true"> · </span>
         <RouterLink :to="`/${locale}/admin`" class="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white">
           {{ t('admin.enter') }}
         </RouterLink>

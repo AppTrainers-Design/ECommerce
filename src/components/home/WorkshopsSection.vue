@@ -22,7 +22,7 @@ const active = computed(() => WORKSHOPS.find((w) => w.key === activeKey.value)!)
         <ul class="ws-list">
           <li v-for="w in WORKSHOPS" :key="w.key">
             <RouterLink
-              :to="{ path: `/${locale}/workshops`, hash: `#ws-${w.key}` }"
+              :to="`/${locale}/workshops/${w.key}`"
               class="ws-row"
               :class="{ 'is-active': w.key === activeKey }"
               @mouseenter="activeKey = w.key"

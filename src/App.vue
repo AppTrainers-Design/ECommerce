@@ -5,6 +5,7 @@ import DemoRibbon from '@/components/layout/DemoRibbon.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import ToastRegion from '@/components/layout/ToastRegion.vue'
+import ConsentBanner from '@/components/layout/ConsentBanner.vue'
 
 const route = useRoute()
 // the admin panel brings its own layout; the public header and footer stay out of it
@@ -27,6 +28,7 @@ function skipToContent() {
     </main>
     <SiteFooter v-if="!isAdmin" />
   </template>
+  <ConsentBanner v-if="!isAdmin" />
   <ToastRegion />
 </template>
 

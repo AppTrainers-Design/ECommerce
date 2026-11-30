@@ -6,13 +6,13 @@ import { useLocalized } from '@/composables/useLocalized'
 import { ALL_PERMS, ROLES, type Role } from '@/stores/useAdmin'
 
 const { t, tx } = useLocalized()
-const ROLE_ORDER: Role[] = ['super', 'operator', 'vendor']
+const ROLE_ORDER: Role[] = ['super', 'operator', 'staff', 'vendor']
 
 /** Demo accounts; the live platform keeps one personal account per person. */
 const ACCOUNTS: { name: { ar: string; en: string }; role: Role; last: string }[] = [
   { name: { ar: 'حساب الإشراف · سلطة العقبة', en: 'Oversight account · ASEZA' }, role: 'super', last: '30/11 · 08:02' },
   { name: { ar: 'مدير تشغيل المركز', en: 'Centre operations manager' }, role: 'operator', last: '30/11 · 09:15' },
-  { name: { ar: 'موظّف خدمة العملاء', en: 'Customer service officer' }, role: 'operator', last: '29/11 · 16:40' },
+  { name: { ar: 'موظّف خدمة العملاء', en: 'Customer service officer' }, role: 'staff', last: '29/11 · 16:40' },
   { name: { ar: 'استوديو مرسى للخياطة', en: 'Marsa Sewing Studio' }, role: 'vendor', last: '28/11 · 12:05' },
 ]
 </script>

@@ -86,6 +86,7 @@ onUnmounted(() => stop?.())
               </div>
             </dl>
 
+            <RouterLink :to="`/${locale}/workshops/${w.key}`" class="btn-line mt-5 me-4">{{ t('workshopPage.open') }}</RouterLink>
             <RouterLink :to="{ path: `/${locale}/market`, query: { ws: w.key } }" class="link-more mt-5">
               {{ t('workshopsPage.shop') }} · {{ t('workshops.products', { n: w.products }) }}
               <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />

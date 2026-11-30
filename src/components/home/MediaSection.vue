@@ -3,13 +3,16 @@ import { ArrowRight } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
 import PhotoGallery from '@/components/ui/PhotoGallery.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { NEWS, type NewsItem } from '@/data/news'
+import { computed } from 'vue'
+import type { NewsItem } from '@/data/news'
+import { useContent } from '@/stores/useContent'
 import { PHOTOS } from '@/data/media'
 
 const { t, tx, date, locale } = useLocalized()
 
-const [lead, ...others] = NEWS
-const rest = others.slice(0, 3)
+const { published } = useContent()
+const lead = computed(() => published.value[0])
+const rest = computed(() => published.value.slice(1, 4))
 const link = (n: NewsItem) => `/${locale.value}/media/${n.id}`
 const longDate = (iso: string) => date(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 </script>
@@ -33,18 +36,18 @@ const longDate = (iso: string) => date(iso, { day: 'numeric', month: 'long', yea
       </div>
 
       <div class="news-grid">
-        <article class="lead">
-          <RouterLink :to="link(lead)" class="lead-media" tabindex="-1" aria-hidden="true">
-            <img :src="lead.image" alt="" :style="{ objectPosition: lead.imagePosition }" loading="lazy" />
+        <article v-if="lead" class="lead">
+          <RouterLink :to="link(lead!)" class="lead-media" tabindex="-1" aria-hidden="true">
+            <img :src="lead!.image" alt="" :style="{ objectPosition: lead!.imagePosition }" loading="lazy" />
           </RouterLink>
           <p class="meta">
-            <span class="kind" :class="`is-${lead.kind}`">{{ t(`media.${lead.kind}`) }}</span>
-            <time :datetime="lead.date">{{ longDate(lead.date) }}</time>
+            <span class="kind" :class="`is-${lead!.kind}`">{{ t(`media.${lead!.kind}`) }}</span>
+            <time :datetime="lead!.date">{{ longDate(lead!.date) }}</time>
           </p>
           <h3 class="lead-title">
-            <RouterLink :to="link(lead)">{{ tx(lead.title) }}</RouterLink>
+            <RouterLink :to="link(lead!)">{{ tx(lead!.title) }}</RouterLink>
           </h3>
-          <p class="lead-excerpt">{{ tx(lead.excerpt) }}</p>
+          <p class="lead-excerpt">{{ tx(lead!.excerpt) }}</p>
         </article>
 
         <ul class="news-list">

@@ -81,6 +81,19 @@ log. Everything the panel changes shows on the public site at once (same browser
   visitor's purchases, collection requests, registrations and bookings, a personal impact
   summary, and saved details that pre-fill checkout and collection forms.
 
+**Step 6 — full RFP coverage (current):** checked against the RFP (Annex 1-A sections, F01–F25,
+sections 3.5–3.8). The demo guide at `#/ar/guide` (also in the demo ribbon) maps every
+functional requirement to the screen that shows it, lists the demo roles and codes, and can
+reset the demo data.
+
+Added in this step: Our Impact dashboard, Innovation & Entrepreneurship (services, open
+calls, success story, applications), seven dedicated workshop pages, site-wide search,
+downloadable publications (PDF), an events calendar, privacy page with cookie consent,
+newsletter sign-up, social sharing, quick-access services on the home page, order
+cancellation and returns, discount codes and a featured collection, customer and admin
+notifications, the "authorized staff" role, and admin screens for content (CMS with preview,
+publishing, archiving and a media library), promotions and exportable reports.
+
 ## How it is put together
 
 - **Vite + Vue 3** (`<script setup lang="ts">`), **vue-router** with hash history (deep
@@ -97,5 +110,6 @@ log. Everything the panel changes shows on the public site at once (same browser
 
 - `public/images/*` — representative Unsplash photos (see `CREDITS.md`).
 - `public/media/*.webm` — illustrative films made from those photos; replace with the Centre's footage.
+- `public/docs/*.pdf` — sample publications generated for the demo; replace with the Centre's documents.
 - `public/logos/*.svg` — placeholders for the official ASEZA, UNDP and EU logos
   (keep the file names).

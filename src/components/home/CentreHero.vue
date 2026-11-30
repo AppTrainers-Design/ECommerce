@@ -58,7 +58,7 @@ const PARTNERS = [
   .hero {
     grid-template-columns: minmax(0, 1fr) 440px;
     gap: 72px;
-    padding-block: 26px 88px;
+    padding-block: 26px 56px;
     align-items: start;
   }
 }

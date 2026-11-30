@@ -7,12 +7,15 @@ import NewsCard from '@/components/ui/NewsCard.vue'
 import PhotoGallery from '@/components/ui/PhotoGallery.vue'
 import FilmCard from '@/components/ui/FilmCard.vue'
 import { useLocalized } from '@/composables/useLocalized'
-import { NEWS } from '@/data/news'
+import { useContent } from '@/stores/useContent'
+import { PUBLICATIONS } from '@/data/publications'
+import { Download, FileText } from 'lucide-vue-next'
 import { FILMS } from '@/data/media'
 
-type Tab = 'all' | 'news' | 'article' | 'photos' | 'films'
+type Tab = 'all' | 'news' | 'article' | 'publications' | 'photos' | 'films'
 
-const { t } = useLocalized()
+const { t, tx, date } = useLocalized()
+const { published } = useContent()
 const route = useRoute()
 const router = useRouter()
 
@@ -20,6 +23,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'all', label: 'mediaPage.tabAll' },
   { key: 'news', label: 'mediaPage.tabNews' },
   { key: 'article', label: 'mediaPage.tabArticles' },
+  { key: 'publications', label: 'mediaPage.tabPublications' },
   { key: 'photos', label: 'mediaPage.tabPhotos' },
   { key: 'films', label: 'mediaPage.tabFilms' },
 ]
@@ -33,7 +37,8 @@ function choose(key: Tab) {
   router.replace({ query: key === 'all' ? {} : { type: key } })
 }
 
-const stories = computed(() => (tab.value === 'news' || tab.value === 'article' ? NEWS.filter((n) => n.kind === tab.value) : NEWS))
+const stories = computed(() => (tab.value === 'news' || tab.value === 'article' ? published.value.filter((n) => n.kind === tab.value) : published.value))
+const showDocs = computed(() => tab.value === 'all' || tab.value === 'publications')
 const showStories = computed(() => ['all', 'news', 'article'].includes(tab.value))
 const showPhotos = computed(() => tab.value === 'all' || tab.value === 'photos')
 const showFilms = computed(() => tab.value === 'all' || tab.value === 'films')
@@ -66,6 +71,24 @@ const showFilms = computed(() => tab.value === 'all' || tab.value === 'films')
         <div class="cards">
           <NewsCard v-for="n in stories" :key="n.id" :item="n" />
         </div>
+      </div>
+
+      <div v-if="showDocs" class="block-gap">
+        <h2 class="h-sub">{{ t('mediaPage.publicationsTitle') }}</h2>
+        <ul class="docs">
+          <li v-for="d in PUBLICATIONS" :key="d.id" class="doc">
+            <FileText class="size-8 shrink-0 text-lagoon-700" aria-hidden="true" />
+            <div class="min-w-0">
+              <p class="doc-kind">{{ t(`mediaPage.docKind.${d.kind}`) }} · {{ date(d.date, { month: 'long', year: 'numeric' }) }} · PDF</p>
+              <h3 class="doc-title">{{ tx(d.title) }}</h3>
+              <p class="doc-desc">{{ tx(d.desc) }}</p>
+            </div>
+            <a :href="d.file" download class="btn-line shrink-0">
+              <Download class="size-[18px]" aria-hidden="true" />
+              {{ t('mediaPage.download') }}
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div v-if="showFilms" class="block-gap">
@@ -129,6 +152,52 @@ const showFilms = computed(() => tab.value === 'all' || tab.value === 'films')
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+.docs {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+.doc {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 1px rgb(15 76 92 / 0.08);
+}
+@media (width >= 48rem) {
+  .doc {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+}
+.doc .btn-line {
+  grid-column: 2;
+  justify-self: start;
+}
+@media (width >= 48rem) {
+  .doc .btn-line {
+    grid-column: auto;
+  }
+}
+.doc-kind {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-lagoon-700);
+}
+.doc-title {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+}
+.doc-desc {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgb(15 76 92 / 0.84);
 }
 .films {
   margin-top: 22px;

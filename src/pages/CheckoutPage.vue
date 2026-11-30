@@ -10,6 +10,7 @@ import { useOrders, type Order } from '@/stores/useRequests'
 import { productById } from '@/data/products'
 import { AREAS, DELIVERY_FEE, detailsOf } from '@/data/details'
 import { useAccount } from '@/stores/useAccount'
+import { usePromotions, type Promo } from '@/stores/usePromotions'
 
 const { t, tx, price, locale } = useLocalized()
 const router = useRouter()
@@ -31,7 +32,19 @@ const errors = reactive<Record<string, string>>({})
 const root = ref<HTMLFormElement | null>(null)
 
 const delivery = computed(() => (form.fulfilment === 'delivery' ? DELIVERY_FEE : 0))
-const total = computed(() => cart.subtotal.value + delivery.value)
+
+// promotions: an active code takes its percentage off the subtotal
+const { find: findPromo } = usePromotions()
+const code = ref('')
+const promo = ref<Promo | null>(null)
+const codeErr = ref(false)
+function applyCode() {
+  const p = findPromo(code.value)
+  promo.value = p ?? null
+  codeErr.value = !p
+}
+const discount = computed(() => (promo.value ? Math.round(cart.subtotal.value * promo.value.pct * 10) / 1000 : 0))
+const total = computed(() => cart.subtotal.value - discount.value + delivery.value)
 const rows = computed(() =>
   cart.lines.value.map((l) => ({ l, p: productById(l.id)!, v: detailsOf(l.id)?.variants?.find((x) => x.key === l.variant) })),
 )
@@ -55,12 +68,15 @@ async function submit() {
     return
   }
   const subtotal = cart.subtotal.value
+  const off = discount.value
   const lines = cart.checkout().map((l) => ({ ...l, price: productById(l.id)!.price }))
   const ref = place({
     lines,
     subtotal,
     delivery: delivery.value,
-    total: subtotal + delivery.value,
+    promo: promo.value?.code,
+    discount: off || undefined,
+    total: subtotal - off + delivery.value,
     fulfilment: form.fulfilment,
     area: form.fulfilment === 'delivery' ? form.area : undefined,
     address: form.fulfilment === 'delivery' ? form.address.trim() : undefined,
@@ -169,8 +185,18 @@ const err = (k: string) => (errors[k] ? `co-${k}-err` : undefined)
               <b>{{ price(r.p.price * r.l.qty) }}</b>
             </li>
           </ul>
+          <div class="promo">
+            <label class="f-label" for="co-code">{{ t('checkout.code') }}</label>
+            <div class="flex gap-2">
+              <input id="co-code" v-model="code" class="f-input h-11" dir="ltr" autocomplete="off" placeholder="CIRCULAR10" :aria-invalid="codeErr" @keydown.enter.prevent="applyCode" />
+              <button type="button" class="btn-line h-11 shrink-0" @click="applyCode">{{ t('checkout.apply') }}</button>
+            </div>
+            <p v-if="codeErr" class="f-err">{{ t('checkout.badCode') }}</p>
+            <p v-else-if="promo" class="text-[13.5px] font-semibold text-lagoon-700">{{ tx(promo.label) }} · {{ promo.pct }}%</p>
+          </div>
           <dl>
             <div><dt>{{ t('common.subtotal') }}</dt><dd>{{ price(cart.subtotal.value) }}</dd></div>
+            <div v-if="discount"><dt>{{ t('checkout.discount') }}</dt><dd>−{{ price(discount) }}</dd></div>
             <div><dt>{{ t('common.delivery') }}</dt><dd>{{ delivery ? price(delivery) : t('common.free') }}</dd></div>
             <div class="grand"><dt>{{ t('common.total') }}</dt><dd>{{ price(total) }} {{ t('currency') }}</dd></div>
           </dl>
@@ -208,6 +234,11 @@ legend.h-sub {
   float: inline-start;
   width: 100%;
   margin-bottom: 4px;
+}
+.promo {
+  margin-top: 18px;
+  display: grid;
+  gap: 6px;
 }
 .mini {
   margin-top: 14px;

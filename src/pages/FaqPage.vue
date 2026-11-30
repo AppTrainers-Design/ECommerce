@@ -11,6 +11,7 @@ const GROUPS = [
   { key: 2, qs: [1, 2] },
   { key: 3, qs: [1, 2] },
   { key: 4, qs: [1, 2] },
+  { key: 5, qs: [1, 2] },
 ]
 </script>
 

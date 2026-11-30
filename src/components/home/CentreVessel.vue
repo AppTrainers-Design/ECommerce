@@ -83,7 +83,7 @@ onMounted(() => {
       <template v-if="shown">
         <p class="chip-name">{{ tx(shown.name) }}</p>
         <p class="chip-text">{{ t('centre.makes', { list: tx(shown.makes) }) }}</p>
-        <RouterLink :to="{ path: `/${locale}/workshops`, hash: `#ws-${shown.key}` }" class="chip-link" @click="visit">
+        <RouterLink :to="`/${locale}/workshops/${shown.key}`" class="chip-link" @click="visit">
           {{ t('centre.visit') }}
           <ArrowRight class="size-4 rtl:-scale-x-100" aria-hidden="true" />
         </RouterLink>

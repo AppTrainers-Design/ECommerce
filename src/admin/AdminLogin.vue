@@ -12,7 +12,7 @@ const route = useRoute()
 const router = useRouter()
 const { session, start, verify } = useAdmin()
 
-const ORDER: Role[] = ['operator', 'super', 'vendor']
+const ORDER: Role[] = ['operator', 'super', 'staff', 'vendor']
 const pick = ref<Role>('operator')
 const step = ref<'role' | 'mfa'>(session.value.role && !session.value.verified ? 'mfa' : 'role')
 const code = ref('')

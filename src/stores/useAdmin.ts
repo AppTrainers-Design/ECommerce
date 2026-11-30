@@ -8,7 +8,7 @@ import type { L10n } from '@/composables/useLocalized'
 
 /* ---------------- roles and permissions (RFP Annex 1-A) ---------------- */
 
-export type Role = 'super' | 'operator' | 'vendor'
+export type Role = 'super' | 'operator' | 'staff' | 'vendor'
 
 export type Perm =
   | 'dashboard'
@@ -26,6 +26,11 @@ export type Perm =
   | 'integrations.manage'
   | 'users'
   | 'users.manage'
+  | 'content'
+  | 'content.manage'
+  | 'promotions'
+  | 'promotions.manage'
+  | 'reports'
   | 'audit'
 
 export const ALL_PERMS: Perm[] = [
@@ -44,21 +49,32 @@ export const ALL_PERMS: Perm[] = [
   'integrations.manage',
   'users',
   'users.manage',
+  'content',
+  'content.manage',
+  'promotions',
+  'promotions.manage',
+  'reports',
   'audit',
 ]
 
 export const ROLES: Record<Role, { perms: Perm[]; mfa: boolean; account: L10n }> = {
   // ASEZA oversight: sees everything, manages users and vendor approvals, changes no daily operations
   super: {
-    perms: ['dashboard', 'orders', 'collections', 'products', 'bookings', 'vendors', 'vendors.manage', 'integrations', 'integrations.manage', 'users', 'users.manage', 'audit'],
+    perms: ['dashboard', 'orders', 'collections', 'products', 'bookings', 'vendors', 'vendors.manage', 'integrations', 'integrations.manage', 'users', 'users.manage', 'content', 'promotions', 'reports', 'audit'],
     mfa: true,
     account: { ar: 'مشرف سلطة العقبة', en: 'ASEZA supervisor' },
   },
   // the CCEC operator runs commerce, collections, bookings and content day to day
   operator: {
-    perms: ['dashboard', 'orders', 'orders.manage', 'collections', 'collections.manage', 'products', 'products.manage', 'bookings', 'bookings.manage', 'vendors', 'vendors.manage', 'integrations', 'integrations.manage', 'audit'],
+    perms: ['dashboard', 'orders', 'orders.manage', 'collections', 'collections.manage', 'products', 'products.manage', 'bookings', 'bookings.manage', 'vendors', 'vendors.manage', 'integrations', 'integrations.manage', 'content', 'content.manage', 'promotions', 'promotions.manage', 'reports', 'audit'],
     mfa: true,
     account: { ar: 'مشغّل المركز', en: 'Centre operator' },
+  },
+  // authorized CCEC staff: the operational desks they are assigned (collections, bookings), no commerce settings
+  staff: {
+    perms: ['dashboard', 'orders', 'collections', 'collections.manage', 'bookings', 'bookings.manage', 'products'],
+    mfa: true,
+    account: { ar: 'موظّف مخوّل في المركز', en: 'Authorized Centre staff' },
   },
   // an approved vendor sees only their own products and the orders that include them
   vendor: {

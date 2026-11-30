@@ -6,15 +6,22 @@ import WaveEdge from '@/components/ui/WaveEdge.vue'
 import NewsCard from '@/components/ui/NewsCard.vue'
 import { useLocalized } from '@/composables/useLocalized'
 import { useToast } from '@/stores/useToast'
-import { NEWS, newsById } from '@/data/news'
+import { useContent } from '@/stores/useContent'
+import ShareRow from '@/components/ui/ShareRow.vue'
 
 const { t, tx, date, locale } = useLocalized()
 const route = useRoute()
 const router = useRouter()
 const { show } = useToast()
 
-const item = computed(() => newsById(String(route.params.id)))
-const related = computed(() => NEWS.filter((n) => n.id !== item.value?.id).slice(0, 3))
+const { byId, published } = useContent()
+// drafts and archived items open only as an admin preview (?preview=1)
+const preview = computed(() => route.query.preview === '1')
+const item = computed(() => {
+  const i = byId(String(route.params.id))
+  return i && (i.status === 'published' || preview.value) ? i : undefined
+})
+const related = computed(() => published.value.filter((n) => n.id !== item.value?.id).slice(0, 3))
 
 // an unknown story goes back to the media centre rather than showing an empty page
 watchEffect(() => {
@@ -46,6 +53,7 @@ async function copyLink() {
         </ol>
       </nav>
 
+      <p v-if="preview && item.status !== 'published'" class="preview">{{ t('article.preview', { status: t(`admin.content.${item.status}`) }) }}</p>
       <p class="meta">
         <span class="kind" :class="`is-${item.kind}`">{{ t(`media.${item.kind}`) }}</span>
         <time :datetime="item.date">{{ date(item.date, { day: 'numeric', month: 'long', year: 'numeric' }) }}</time>
@@ -61,6 +69,7 @@ async function copyLink() {
       </div>
       <p class="art-note">{{ t('article.sample') }}</p>
 
+      <ShareRow :title="tx(item.title)" class="mt-6" />
       <div class="art-actions">
         <button type="button" class="copy" @click="copyLink">
           <Link2 class="size-[18px]" aria-hidden="true" />
@@ -118,6 +127,15 @@ async function copyLink() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.preview {
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--color-ochre-500);
+  color: var(--color-sea-900);
+  font-weight: 700;
+  font-size: 14px;
 }
 .meta {
   margin-top: 26px;

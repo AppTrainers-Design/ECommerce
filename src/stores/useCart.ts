@@ -62,6 +62,10 @@ export function useCart() {
   }
 
   const soldOf = (id: string) => sold.value[id] ?? 0
+  /** A cancelled or returned order puts its pieces back on sale. */
+  function restock(ordered: CartLine[]) {
+    for (const l of ordered) sold.value[l.id] = Math.max(0, (sold.value[l.id] ?? 0) - l.qty)
+  }
 
-  return { lines, count, qtyOf, canAdd, add, setQty, remove, subtotal, kgSaved, available, soldOf, checkout, lineKey }
+  return { lines, count, qtyOf, canAdd, add, setQty, remove, subtotal, kgSaved, available, soldOf, restock, checkout, lineKey }
 }

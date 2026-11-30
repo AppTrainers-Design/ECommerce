@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { CheckCircle2 } from 'lucide-vue-next'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
@@ -11,7 +11,10 @@ import { AREAS, detailsOf } from '@/data/details'
 
 const { t, tx, price, locale } = useLocalized()
 const route = useRoute()
-const { find, advance } = useOrders()
+const { find, advance, canCancel, cancel, requestReturn } = useOrders()
+const confirming = ref(false)
+const reason = ref('notAsDescribed')
+const REASONS = ['notAsDescribed', 'damaged', 'changedMind']
 
 const order = computed(() => find(String(route.params.ref)))
 
@@ -57,7 +60,24 @@ const payLabel = computed(() => {
       <div class="panel">
         <h2 id="status-title" class="h-sub">{{ t('order.status') }}</h2>
         <StatusSteps :steps="steps" :current="current" class="mt-6" />
-        <div v-if="order.status !== 'completed'" class="demo">
+        <p v-if="order.cancelled" class="banner is-off">{{ t('order.cancelledNote') }}</p>
+        <div v-else-if="canCancel(order)" class="after">
+          <button v-if="!confirming" type="button" class="link-more text-coral-600" @click="confirming = true">{{ t('order.cancel') }}</button>
+          <template v-else>
+            <p class="text-[15px]">{{ t('order.cancelConfirm') }}</p>
+            <button type="button" class="btn-line" @click="cancel(order.ref)">{{ t('order.cancelYes') }}</button>
+            <button type="button" class="link-more" @click="confirming = false">{{ t('common.back') }}</button>
+          </template>
+        </div>
+        <div v-if="order.status === 'completed' && !order.ret" class="after">
+          <label class="f-label" for="ret-reason">{{ t('order.returnTitle') }}</label>
+          <select id="ret-reason" v-model="reason" class="f-input max-w-[280px]">
+            <option v-for="r in REASONS" :key="r" :value="r">{{ t(`order.reason.${r}`) }}</option>
+          </select>
+          <button type="button" class="btn-line" @click="requestReturn(order.ref, reason)">{{ t('order.returnAsk') }}</button>
+        </div>
+        <p v-if="order.ret" class="banner">{{ t('order.returnState', { status: t(`order.return.${order.ret.status}`) }) }}</p>
+        <div v-if="order.status !== 'completed' && !order.cancelled" class="demo">
           <button type="button" class="btn-line" @click="advance(order.ref)">{{ t('common.demoAdvance') }}</button>
           <p class="f-hint">{{ t('common.demoAdvanceHint') }}</p>
         </div>
@@ -80,6 +100,7 @@ const payLabel = computed(() => {
           </ul>
           <dl class="sum">
             <div><dt>{{ t('common.subtotal') }}</dt><dd>{{ price(order.subtotal) }}</dd></div>
+            <div v-if="order.discount"><dt>{{ t('checkout.discount') }} <span dir="ltr">({{ order.promo }})</span></dt><dd>−{{ price(order.discount) }}</dd></div>
             <div><dt>{{ t('common.delivery') }}</dt><dd>{{ order.delivery ? price(order.delivery) : t('common.free') }}</dd></div>
             <div class="grand"><dt>{{ t('common.total') }}</dt><dd>{{ price(order.total) }} {{ t('currency') }}</dd></div>
           </dl>
@@ -140,6 +161,27 @@ const payLabel = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
+}
+.after {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(15 76 92 / 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.banner {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--color-sand-100);
+  font-weight: 600;
+  font-size: 15px;
+}
+.banner.is-off {
+  background: rgb(226 114 91 / 0.12);
+  color: var(--color-coral-600);
 }
 .grid-2 {
   margin-top: 24px;

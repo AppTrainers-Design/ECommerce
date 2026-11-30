@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CentreHero from '@/components/home/CentreHero.vue'
+import QuickServices from '@/components/home/QuickServices.vue'
 import AboutSection from '@/components/home/AboutSection.vue'
 import WorkshopsSection from '@/components/home/WorkshopsSection.vue'
 import FacilitiesSection from '@/components/home/FacilitiesSection.vue'
@@ -16,6 +17,7 @@ import DonateSection from '@/components/home/DonateSection.vue'
 
 <template>
   <CentreHero />
+  <QuickServices />
   <AboutSection />
   <WorkshopsSection />
   <FacilitiesSection compact />

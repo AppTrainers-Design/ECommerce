@@ -6,6 +6,7 @@ import { useLocalized } from '@/composables/useLocalized'
 import { IMPACT, TOTAL_DIVERTED } from '@/data/impact'
 import { strataSteps, type MaterialKey } from '@/data/materials'
 
+const props = withDefaults(defineProps<{ more?: boolean }>(), { more: true })
 const { t, num, pct, locale } = useLocalized()
 
 const layers = IMPACT.divertedByMaterial // fixed order; poured bottom-up
@@ -49,7 +50,7 @@ const showTable = ref(false)
             <Table2 class="size-[18px]" aria-hidden="true" />
             {{ showTable ? t('impact.hideTable') : t('impact.showTable') }}
           </button>
-          <RouterLink :to="`/${locale}/impact`" class="more-link">
+          <RouterLink v-if="props.more" :to="`/${locale}/impact`" class="more-link">
             {{ t('impact.more') }}
             <ArrowRight class="size-[18px] rtl:-scale-x-100" aria-hidden="true" />
           </RouterLink>

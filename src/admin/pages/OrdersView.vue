@@ -15,18 +15,20 @@ import { AREAS } from '@/data/details'
 
 const { t, tx, price, date, locale } = useLocalized()
 const { role, can } = useAdmin()
-const { orders, find, advance, markPaid } = useOrders()
+const { orders, find, advance, markPaid, canCancel, cancel, decideReturn } = useOrders()
 
 const isVendor = computed(() => role.value === 'vendor')
 const manage = computed(() => can('orders.manage'))
 const rows = computed(() =>
   [...orders.value]
     .filter((o) => !isVendor.value || o.lines.some((l) => VENDOR_PRODUCTS.includes(l.id)))
-    .filter((o) => filter.value === 'all' || o.status === filter.value)
+    .filter((o) =>
+      filter.value === 'all' ? true : filter.value === 'cancelled' ? !!o.cancelled : filter.value === 'returns' ? !!o.ret : !o.cancelled && o.status === filter.value,
+    )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
 )
 
-const filter = ref<OrderStatus | 'all'>('all')
+const filter = ref<OrderStatus | 'all' | 'cancelled' | 'returns'>('all')
 const label = (s: OrderStatus, o?: Order) => (s === 'ready' ? (o?.fulfilment === 'delivery' ? t('order.outDelivery') : t('order.readyPickup')) : t(`order.${s}`))
 const tone = (s: OrderStatus) => (({ placed: 'new', confirmed: 'progress', preparing: 'progress', ready: 'ready', completed: 'done' }) as const)[s]
 
@@ -63,6 +65,8 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
         <div class="f-chips">
           <label class="f-chip"><input v-model="filter" type="radio" value="all" />{{ t('admin.table.all') }}</label>
           <label v-for="s in ORDER_FLOW" :key="s" class="f-chip"><input v-model="filter" type="radio" :value="s" />{{ label(s) }}</label>
+          <label class="f-chip"><input v-model="filter" type="radio" value="cancelled" />{{ t('admin.orders.cancelled') }}</label>
+          <label class="f-chip"><input v-model="filter" type="radio" value="returns" />{{ t('admin.orders.returns') }}</label>
         </div>
       </template>
       <template #cell-ref="{ row }"><b dir="ltr">{{ row.ref }}</b></template>
@@ -74,7 +78,11 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
         {{ t(`checkout.${row.payment}`) }} ·
         <span :class="row.paid ? 'text-lagoon-700' : 'text-ochre-700'">{{ row.paid ? t('admin.orders.paid') : t('admin.orders.unpaid') }}</span>
       </template>
-      <template #cell-status="{ row }"><StatusChip :tone="tone(row.status)" :label="label(row.status, row)" /></template>
+      <template #cell-status="{ row }">
+        <StatusChip v-if="row.cancelled" tone="off" :label="t('admin.orders.cancelled')" />
+        <StatusChip v-else-if="row.ret?.status === 'requested'" tone="warn" :label="t('admin.orders.returnRequested')" />
+        <StatusChip v-else :tone="tone(row.status)" :label="label(row.status, row)" />
+      </template>
     </DataTable>
 
     <SideDrawer :open="!!current" :title="current ? current.ref : ''" @close="openRef = null">
@@ -94,6 +102,10 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
           </div>
         </dl>
 
+        <p v-if="current.cancelled" class="note is-off">{{ t('admin.orders.cancelled') }}</p>
+        <p v-if="current.ret" class="note">
+          {{ t('admin.orders.returnLine', { reason: t(`order.reason.${current.ret.reason}`), status: t(`order.return.${current.ret.status}`) }) }}
+        </p>
         <ul class="items">
           <li v-for="l in current.lines" :key="l.id + (l.variant ?? '')" :class="{ 'is-dim': isVendor && !VENDOR_PRODUCTS.includes(l.id) }">
             <img :src="productById(l.id)?.image" alt="" />
@@ -110,7 +122,14 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
       </template>
 
       <template #footer>
-        <template v-if="current && manage">
+        <template v-if="current && manage && current.ret?.status === 'requested'">
+          <button type="button" class="btn-coral" @click="decideReturn(current.ref, 'approved')">{{ t('admin.orders.approveReturn') }}</button>
+          <button type="button" class="btn-line" @click="decideReturn(current.ref, 'rejected')">{{ t('admin.orders.rejectReturn') }}</button>
+        </template>
+        <template v-else-if="current && manage && current.cancelled">
+          <span class="text-[14px] text-sea-800/75">{{ t('admin.orders.cancelled') }}</span>
+        </template>
+        <template v-else-if="current && manage">
           <button v-if="nextStatus" type="button" class="btn-coral" @click="advance(current.ref)">
             {{ t('admin.orders.next', { status: label(nextStatus, current) }) }}
           </button>
@@ -118,6 +137,7 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
           <button v-if="!current.paid && current.payment !== 'card'" type="button" class="btn-line" @click="markPaid(current.ref, 'operator')">
             {{ t('admin.orders.markPaid') }}
           </button>
+          <button v-if="canCancel(current)" type="button" class="cancel" @click="cancel(current.ref, 'operator')">{{ t('admin.orders.cancel') }}</button>
         </template>
         <span v-else class="text-[14px] text-sea-800/75">{{ t('admin.orders.readOnly') }}</span>
       </template>
@@ -126,6 +146,23 @@ const short = (iso: string) => date(iso.slice(0, 10), { day: 'numeric', month: '
 </template>
 
 <style scoped>
+.note {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-sand-100);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.note.is-off {
+  background: rgb(226 114 91 / 0.12);
+  color: var(--color-coral-600);
+}
+.cancel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-coral-600);
+}
 .dl {
   margin-top: 22px;
   border-top: 1px solid rgb(15 76 92 / 0.1);

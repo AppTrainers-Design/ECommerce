@@ -46,7 +46,8 @@
     "track": "Track a request",
     "checkout": "Checkout",
     "trace": "Piece trace",
-    "admin": "Admin panel"
+    "admin": "Admin panel",
+    "innovation": "Innovation & Entrepreneurship"
   },
   "lang": {
     "switch": "ع",
@@ -237,7 +238,10 @@
     "logoSlot": "Official logo goes here",
     "demo": "A prototype prepared for technical proposal evaluation; not the Centre's official website. Names, prices and figures are illustrative.",
     "credits": "Photos from Unsplash; sources listed in the CREDITS file.",
-    "contactNote": "placeholder phone and email"
+    "contactNote": "placeholder phone and email",
+    "newsletter": "Newsletter",
+    "subscribe": "Subscribe",
+    "subscribed": "You are subscribed to the newsletter"
   },
   "soon": {
     "title": "{section} is being built",
@@ -288,7 +292,13 @@
     "addressLabel": "Address",
     "hoursLabel": "Opening hours",
     "contactLabel": "Contact",
-    "visitCta": "Plan your visit"
+    "visitCta": "Plan your visit",
+    "objectivesTitle": "Our objectives",
+    "o1": "Divert as much material as possible from landfill in Aqaba and bring it back into the economy.",
+    "o2": "Train young people and women in circular crafts and create jobs for them.",
+    "o3": "Incubate local circular businesses and help them sell and grow.",
+    "o4": "Spread awareness of the circular economy and the 9R ladder in schools and the community.",
+    "o5": "Measure the environmental impact and publish it openly through the carbon monitoring system."
   },
   "workshopsPage": {
     "lede": "Each family of materials has its own workshop, with its tools, artisans and courses. See what each one takes in and makes.",
@@ -328,7 +338,9 @@
     "area1": "City centre",
     "area2": "Southern neighbourhoods",
     "area3": "Northern neighbourhoods",
-    "accepts": "Takes in: wood, fabric, glass, small devices"
+    "accepts": "Takes in: wood, fabric, glass, small devices",
+    "futureTitle": "Future services:",
+    "future": "daily material drop-off, market order pickup close to home, and neighbourhood awareness activities."
   },
   "circularPage": {
     "lede": "How we keep material in use for as long as possible, and what the ten rungs of the 9R ladder mean.",
@@ -368,14 +380,23 @@
     "newsTitle": "News and articles",
     "photosTitle": "Photo album",
     "filmsTitle": "Short films",
-    "read": "Read more"
+    "read": "Read more",
+    "tabPublications": "Publications",
+    "publicationsTitle": "Publications and resources to download",
+    "download": "Download PDF",
+    "docKind": {
+      "report": "Report",
+      "guide": "Guide",
+      "learning": "Learning resource"
+    }
   },
   "article": {
     "back": "Back to the media centre",
     "copy": "Copy link",
     "copied": "Link copied",
     "related": "Read next",
-    "sample": "A sample story prepared for the demo; names and figures are illustrative."
+    "sample": "A sample story prepared for the demo; names and figures are illustrative.",
+    "preview": "Preview: this content is {status} and not visible to the public."
   },
   "marketPage": {
     "title": "The Centre’s market",
@@ -505,7 +526,11 @@
     "place": "Place order",
     "placeCard": "Continue to payment",
     "terms": "By placing the order you accept the terms of sale and privacy policy (demo).",
-    "emptyCart": "Your cart is empty; there is nothing to order."
+    "emptyCart": "Your cart is empty; there is nothing to order.",
+    "code": "Discount code",
+    "apply": "Apply",
+    "badCode": "This code is not valid or has expired.",
+    "discount": "Discount"
   },
   "pay": {
     "gateway": "Online payment gateway",
@@ -545,7 +570,26 @@
     "bankRef": "Put the order number in the payment reference.",
     "notFound": "No order with this number in this browser.",
     "track": "Track another order",
-    "continue": "Keep shopping"
+    "continue": "Keep shopping",
+    "cancel": "Cancel order",
+    "cancelConfirm": "Cancel this order? The pieces go back on sale.",
+    "cancelYes": "Yes, cancel it",
+    "cancelledNote": "This order was cancelled.",
+    "returnTitle": "Return request",
+    "returnAsk": "Ask for a return",
+    "returnState": "Return request: {status}",
+    "reason": {
+      "notAsDescribed": "Not as described",
+      "damaged": "Arrived damaged",
+      "changedMind": "Changed my mind"
+    },
+    "return": {
+      "requested": "under review",
+      "approved": "approved",
+      "rejected": "declined"
+    },
+    "returnApproved": "return approved",
+    "returnRejected": "return declined"
   },
   "track": {
     "title": "Track a request",
@@ -634,7 +678,10 @@
     "tooMany": "Only {n} seats left.",
     "done": "You are registered",
     "doneText": "Registration number {ref}. We will send a reminder the day before.",
-    "bookSpace": "Running your own event? Book the training hall or the innovation lab."
+    "bookSpace": "Running your own event? Book the training hall or the innovation lab.",
+    "view": "View",
+    "list": "List",
+    "calendar": "Calendar"
   },
   "faqPage": {
     "lede": "Short answers about buying, delivery, donating materials and training.",
@@ -661,7 +708,12 @@
     "q41": "Where do the impact figures come from?",
     "a41": "From the Real-Time Carbon Monitoring System (RT-CMS); the site shows them as they are, without calculating or changing them.",
     "q42": "How is my data protected?",
-    "a42": "Only the data needed is collected, and card details never pass through the Centre’s site."
+    "a42": "Only the data needed is collected, and card details never pass through the Centre’s site.",
+    "g5": "Visiting",
+    "q51": "When can I visit the Centre?",
+    "a51": "Saturday to Thursday, 9 am to 5 pm. The showroom is open to everyone.",
+    "q52": "Are there tours for schools and delegations?",
+    "a52": "Yes, guided tours of the seven workshops can be arranged; request one on the contact page."
   },
   "contactPage": {
     "lede": "A question, a visit or a partnership? Write to us and we reply within two working days.",
@@ -674,7 +726,9 @@
     "sent": "Message received",
     "sentText": "Message number {ref}. We reply within two working days.",
     "visitTitle": "Visit us",
-    "pointsLink": "Satellite collection points"
+    "pointsLink": "Satellite collection points",
+    "mapTitle": "Map of Aqaba",
+    "mapNote": "Approximate location; the Centre’s exact site will be confirmed."
   },
   "admin": {
     "title": "Admin panel",
@@ -691,17 +745,22 @@
       "vendors": "Vendors",
       "integrations": "Integrations",
       "users": "Users & permissions",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "content": "Content",
+      "promotions": "Promotions",
+      "reports": "Reports"
     },
     "roles": {
       "super": "Super admin · ASEZA",
       "operator": "Centre operator",
-      "vendor": "Approved vendor"
+      "vendor": "Approved vendor",
+      "staff": "Authorized staff"
     },
     "roleText": {
       "super": "Full oversight, user management and vendor approval, without day-to-day operations.",
       "operator": "Runs orders, collection requests, products, bookings and integrations day to day.",
-      "vendor": "Your products and their stock, and only the orders that include them."
+      "vendor": "Your products and their stock, and only the orders that include them.",
+      "staff": "Assigned operational desks: collection requests and bookings, with view access to orders and products."
     },
     "login": {
       "title": "Sign in to the admin panel",
@@ -765,7 +824,14 @@
       "readOnly": "View-only permission",
       "paid": "Paid",
       "unpaid": "Unpaid",
-      "done": "Complete"
+      "done": "Complete",
+      "cancelled": "Cancelled",
+      "returns": "Returns",
+      "returnRequested": "Return requested",
+      "returnLine": "Return ({reason}): {status}",
+      "approveReturn": "Approve return",
+      "rejectReturn": "Decline return",
+      "cancel": "Cancel order"
     },
     "collections": {
       "lede": "Material collection requests from the site and the Collection App. Every update is sent to the app and shown to the donor on their request page.",
@@ -847,7 +913,9 @@
       "request": "Request",
       "response": "Response",
       "ok": "Test passed",
-      "endpoint": "Endpoint"
+      "endpoint": "Endpoint",
+      "outbox": "Latest messages sent",
+      "outboxEmpty": "No messages sent from this browser yet."
     },
     "users": {
       "lede": "Who can do what. Permissions apply to the menu, the screens and the buttons.",
@@ -878,7 +946,12 @@
         "integrations_manage": "Test integrations",
         "users": "View users",
         "users_manage": "Manage users and roles",
-        "audit": "View the audit log"
+        "audit": "View the audit log",
+        "content": "View content",
+        "content_manage": "Edit and publish content",
+        "promotions": "View promotions",
+        "promotions_manage": "Manage promotions and discounts",
+        "reports": "View and export reports"
       }
     },
     "audit": {
@@ -892,7 +965,8 @@
         "operator": "Centre operator",
         "vendor": "Vendor",
         "public": "Customer on the site",
-        "system": "System"
+        "system": "System",
+        "staff": "Authorized staff"
       },
       "actions": {
         "login": "Signed in",
@@ -914,10 +988,89 @@
         "bookingDeclined": "Booking declined",
         "integrationTest": "Integration tested",
         "vendorApplied": "Vendor application",
-        "customerLogin": "Customer signed in"
+        "customerLogin": "Customer signed in",
+        "orderCancelled": "Order cancelled",
+        "returnRequested": "Return requested",
+        "returnApproved": "Return approved",
+        "returnRejected": "Return declined",
+        "promoToggle": "Promotion switched",
+        "promoCreate": "New discount code",
+        "contentEdit": "Content edited",
+        "contentPublish": "Content published",
+        "contentArchive": "Content archived",
+        "contentCreate": "New content"
       }
     },
-    "enter": "Open the admin panel"
+    "enter": "Open the admin panel",
+    "content": {
+      "lede": "News and articles in Arabic and English: edit, preview, publish and archive, plus the media library. What is published here shows in the media centre at once.",
+      "new": "New content",
+      "posts": "News and articles",
+      "library": "Media library",
+      "titleCol": "Title",
+      "kind": "Type",
+      "excerpt": "Excerpt",
+      "body": "Body (separate paragraphs with a blank line)",
+      "image": "Image",
+      "preview": "Preview on the site",
+      "saved": "Content saved",
+      "published": "published",
+      "draft": "draft",
+      "archived": "archived"
+    },
+    "promotions": {
+      "lede": "Discount codes and featured collections in the market. Customers apply a code at checkout.",
+      "featured": "Featured collection",
+      "used": "Used {n} times · {total} JOD off",
+      "active": "Active",
+      "inactive": "Paused",
+      "stop": "Pause",
+      "start": "Activate",
+      "newTitle": "New discount code",
+      "code": "Code",
+      "pct": "Discount (%)",
+      "label": "Description",
+      "create": "Add code",
+      "badCode": "Use 4 to 16 English letters or digits.",
+      "exists": "This code already exists."
+    },
+    "reports": {
+      "lede": "Searchable, exportable reports: sales, orders, stock, collection requests, registrations, vendors and website activity.",
+      "export": "Export CSV",
+      "pick": "Choose a report",
+      "r": {
+        "sales": "Sales by product",
+        "orders": "Orders",
+        "inventory": "Inventory",
+        "collections": "Collection requests",
+        "registrations": "Registrations & bookings",
+        "vendors": "Vendors",
+        "web": "Website activity"
+      },
+      "category": "Department",
+      "units": "Units",
+      "revenue": "Revenue (JOD)",
+      "stock": "Available",
+      "sold": "Sold (this browser)",
+      "weight": "Weight (kg)",
+      "booking": "Facility booking · {date}",
+      "section": "Section",
+      "views": "Views",
+      "visitors": "Visitors",
+      "web": {
+        "home": "Home",
+        "market": "Market",
+        "product": "Product pages",
+        "donate": "Donate & collect",
+        "training": "Training & events",
+        "workshops": "Workshops",
+        "media": "Media centre",
+        "impact": "Our impact"
+      },
+      "webTitle": "Page views, last 30 days",
+      "webNote": "Sample analytics; the live platform reads the approved analytics tool, after the visitor’s consent.",
+      "totalRevenue": "Total revenue: {total}"
+    }
   },
   "entrepreneursPage": {
     "lede": "Aqaba entrepreneurs building businesses on recovered materials, backed by the Centre’s workshops and its incubation programme.",
@@ -991,6 +1144,127 @@
     "area": "My area",
     "save": "Save",
     "saved": "Your details are saved",
-    "profileNote": "We use your details to fill in purchase and collection forms for you."
+    "profileNote": "We use your details to fill in purchase and collection forms for you.",
+    "tabNotes": "Notifications",
+    "notesNote": "These are sent by SMS or email (simulated)."
+  },
+  "impactPage": {
+    "lede": "The Centre’s circular economy and environmental indicators, as verified by the Real-Time Carbon Monitoring System, with every piece traceable to its source.",
+    "kpiTitle": "Key indicators",
+    "co2": "t CO₂e avoided by the Centre",
+    "pieces": "new pieces made",
+    "collections": "collection requests handled",
+    "monthly": "Material diverted each month",
+    "byWorkshop": "Pieces made by workshop",
+    "traceTitle": "Trace a piece to its source",
+    "traceText": "Every piece in the market carries a trace code on its tag that opens its record: where its material came from, when it arrived, and which workshop made it.",
+    "traceGo": "Open the record",
+    "traceTry": "Try one of these codes"
+  },
+  "innovationPage": {
+    "lede": "The Centre’s services for circular entrepreneurs: incubation, coaching and workshop access, open opportunities, and how to apply.",
+    "servicesTitle": "Entrepreneurship services",
+    "s1": "A shared workspace set up for meetings and prototyping.",
+    "s2": "Use of the seven workshops’ equipment, and recorded materials from the materials bank.",
+    "s3": "Sessions with mentors in design, pricing, marketing and running a business.",
+    "s4": "Your products in the online market and the showroom once approved.",
+    "callsTitle": "Opportunities and announcements",
+    "deadline": "Apply by: {date}",
+    "applyNow": "Apply now",
+    "storyTitle": "A success story",
+    "storyNote": "A sample story for the demo; to be replaced with the Centre’s own entrepreneurs."
+  },
+  "workshopPage": {
+    "events": "Courses and events in this workshop",
+    "noEvents": "No events are scheduled in this workshop right now.",
+    "makers": "Entrepreneurs working from this workshop",
+    "products": "Made in this workshop",
+    "open": "Workshop page"
+  },
+  "searchPage": {
+    "title": "Search the site",
+    "lede": "Search products, news, workshops, facilities, events, entrepreneurs and the site’s pages.",
+    "placeholder": "Search: lamp, sewing, donate…",
+    "pages": "Site pages",
+    "count": "{n} results for “{q}”",
+    "hint": "Type at least two letters."
+  },
+  "privacyPage": {
+    "lede": "How we collect, use and protect your data, and how you control it.",
+    "h1": "What we collect",
+    "p1": "The least data needed to serve you: your name, phone and email when you buy, request a pickup or register, and your address for deliveries.",
+    "h2": "Why we collect it",
+    "p2": "Only to fulfil orders, schedule collections, confirm registrations and send the notifications about them.",
+    "h3": "Payments",
+    "p3": "Online payments are processed by an approved, PCI DSS compliant payment provider; card data never passes through or is stored by the Centre’s site.",
+    "h4": "Cookies and analytics",
+    "p4": "We use only the cookies the site needs to work; analytics run only with your consent, and you can change your choice at any time.",
+    "h5": "Retention and protection",
+    "p5": "Data is hosted in Jordan and protected by encryption, access controls and audit logs, and kept only as long as Jordanian requirements allow.",
+    "h6": "Your rights",
+    "p6": "You can ask for a copy of your data, or to correct or delete it, through the contact page.",
+    "settingsTitle": "Consent settings",
+    "stateAll": "You accepted essential cookies and analytics.",
+    "stateEssential": "You accepted essential cookies only.",
+    "stateNone": "You have not chosen yet.",
+    "change": "Change your choice",
+    "demo": "Sample text for the demo; the final privacy policy is agreed with ASEZA."
+  },
+  "guidePage": {
+    "title": "Demo guide",
+    "lede": "A suggested tour of the demo, and a map of where each requirement in the RFP (Annex 1-A) is shown.",
+    "tour": "Suggested tour",
+    "codes": "Demo codes: admin verification 482913 · customer sign-in 270419 · discount CIRCULAR10 or SAILS15.",
+    "matrix": "Requirements coverage F01–F25",
+    "matrixLede": "Every functional requirement in Annex 1-A, the screen that shows it, and how this demo shows it.",
+    "shown": "Shown",
+    "shownText": "Works in the demo.",
+    "simulated": "Simulated",
+    "simulatedText": "Works with simulated interfaces and data until the real systems are connected.",
+    "live": "Implementation",
+    "liveText": "Part of the live implementation’s infrastructure (hosting, security, performance).",
+    "ref": "Ref.",
+    "requirement": "Requirement",
+    "where": "Where to see it",
+    "mode": "Status",
+    "liveOnly": "Delivered in the live infrastructure",
+    "roles": "Roles in the demo",
+    "resetTitle": "Reset the demo data",
+    "resetText": "Clears the orders, accounts and edits saved in this browser and returns the demo to its starting state.",
+    "reset": "Reset",
+    "resetConfirm": "Clear all demo data in this browser?"
+  },
+  "consent": {
+    "title": "Cookie consent",
+    "text": "We use cookies the site needs to work, and ask before running any analytics.",
+    "more": "Privacy policy",
+    "essential": "Essential only",
+    "accept": "Accept all"
+  },
+  "share": {
+    "title": "Share",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook"
+  },
+  "quick": {
+    "title": "Quick services",
+    "donate": "Request a collection",
+    "training": "Join a course",
+    "booking": "Book a room",
+    "track": "Track a request",
+    "shop": "Shop",
+    "apply": "Apply with a project"
+  },
+  "notes": {
+    "orderPlaced": "We received your order {ref}.",
+    "orderStatus": "Your order {ref}: {status}.",
+    "orderCancelled": "Your order {ref} was cancelled.",
+    "returnRequested": "We received the return request for order {ref}.",
+    "returnDecided": "Return request for order {ref}: {status}.",
+    "collectionReceived": "We received collection request {ref}.",
+    "collectionStatus": "Collection request {ref}: {status}.",
+    "registered": "You are registered, number {ref}.",
+    "bookingReceived": "We received booking request {ref}.",
+    "bookingDecided": "Booking request {ref}: {status}."
   }
 }

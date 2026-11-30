@@ -15,6 +15,9 @@ import {
   Truck,
   Users,
   X,
+  FileText,
+  BadgePercent,
+  ChartColumn,
 } from 'lucide-vue-next'
 import BrandMark from '@/components/layout/BrandMark.vue'
 import WaveEdge from '@/components/ui/WaveEdge.vue'
@@ -35,6 +38,9 @@ const ITEMS: { key: string; perm: Perm; icon: unknown }[] = [
   { key: 'products', perm: 'products', icon: Package },
   { key: 'bookings', perm: 'bookings', icon: CalendarCheck },
   { key: 'vendors', perm: 'vendors', icon: BadgeCheck },
+  { key: 'content', perm: 'content', icon: FileText },
+  { key: 'promotions', perm: 'promotions', icon: BadgePercent },
+  { key: 'reports', perm: 'reports', icon: ChartColumn },
   { key: 'integrations', perm: 'integrations', icon: PlugZap },
   { key: 'users', perm: 'users', icon: Users },
   { key: 'audit', perm: 'audit', icon: ScrollText },

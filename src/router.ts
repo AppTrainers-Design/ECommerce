@@ -4,6 +4,7 @@ import { i18n, setLocale, type Locale } from '@/i18n'
 import { SECTION_OFFSET } from '@/composables/useSectionLink'
 import { newsById } from '@/data/news'
 import { productById } from '@/data/products'
+import { workshopByKey, type WorkshopKey } from '@/data/workshops'
 import { useAdmin, type Perm } from '@/stores/useAdmin'
 
 const L = '/:locale(ar|en)'
@@ -27,8 +28,11 @@ export const router = createRouter({
     // the official website: one page for every item in the header
     { path: `${L}/about`, name: 'about', component: () => import('@/pages/AboutPage.vue') },
     { path: `${L}/workshops`, name: 'workshops', component: () => import('@/pages/WorkshopsPage.vue') },
+    { path: `${L}/workshops/:key`, name: 'workshop', component: () => import('@/pages/WorkshopPage.vue') },
     { path: `${L}/facilities`, name: 'facilities', component: () => import('@/pages/FacilitiesPage.vue') },
     { path: `${L}/circular`, name: 'circular', component: () => import('@/pages/CircularPage.vue') },
+    { path: `${L}/impact`, name: 'impact', component: () => import('@/pages/ImpactPage.vue') },
+    { path: `${L}/innovation`, name: 'innovation', component: () => import('@/pages/InnovationPage.vue') },
     { path: `${L}/media`, name: 'media', component: () => import('@/pages/MediaPage.vue') },
     { path: `${L}/media/:id`, name: 'article', component: () => import('@/pages/ArticlePage.vue') },
     { path: `${L}/market`, name: 'market', component: () => import('@/pages/MarketPage.vue') },
@@ -66,10 +70,15 @@ export const router = createRouter({
         { path: 'vendors', name: 'admin-vendors', component: () => import('@/admin/pages/VendorsView.vue'), meta: { perm: 'vendors', title: 'admin.nav.vendors' } },
         { path: 'integrations', name: 'admin-integrations', component: () => import('@/admin/pages/IntegrationsView.vue'), meta: { perm: 'integrations', title: 'admin.nav.integrations' } },
         { path: 'users', name: 'admin-users', component: () => import('@/admin/pages/UsersView.vue'), meta: { perm: 'users', title: 'admin.nav.users' } },
+        { path: 'content', name: 'admin-content', component: () => import('@/admin/pages/ContentView.vue'), meta: { perm: 'content', title: 'admin.nav.content' } },
+        { path: 'promotions', name: 'admin-promotions', component: () => import('@/admin/pages/PromotionsView.vue'), meta: { perm: 'promotions', title: 'admin.nav.promotions' } },
+        { path: 'reports', name: 'admin-reports', component: () => import('@/admin/pages/ReportsView.vue'), meta: { perm: 'reports', title: 'admin.nav.reports' } },
         { path: 'audit', name: 'admin-audit', component: () => import('@/admin/pages/AuditView.vue'), meta: { perm: 'audit', title: 'admin.nav.audit' } },
       ],
     },
-    { path: `${L}/search`, redirect: (to) => ({ path: `/${String(to.params.locale)}/market`, query: to.query }) },
+    { path: `${L}/search`, name: 'search', component: () => import('@/pages/SearchPage.vue') },
+    { path: `${L}/privacy`, name: 'privacy', component: () => import('@/pages/PrivacyPage.vue') },
+    { path: `${L}/guide`, name: 'guide', component: () => import('@/pages/GuidePage.vue'), meta: { title: 'guidePage.title' } },
     {
       path: '/:locale(ar|en)/:section/:rest(.*)*',
       name: 'soon',
@@ -105,12 +114,28 @@ router.afterEach((to) => {
     order: 'order.status',
     track: 'track.title',
     collection: 'nav.track',
+    search: 'searchPage.title',
   }
   let section = ''
-  if (name === 'article') section = newsById(String(to.params.id))?.title[locale] ?? ''
+  if (name === 'article') section = newsById(String(to.params.id))?.title[locale] ?? t('media.title')
+  else if (name === 'workshop') section = workshopByKey(to.params.key as WorkshopKey)?.name[locale] ?? t('nav.workshops')
   else if (name === 'product') section = productById(String(to.params.id))?.name[locale] ?? ''
   else if (name === 'soon') section = t(`nav.${String(to.params.section)}`)
   else if (typeof to.meta.title === 'string') section = t(to.meta.title)
   else if (name && name !== 'home') section = t(TITLES[name] ?? `nav.${name}`)
   document.title = section ? `${section} · ${base}` : base
+
+  // a description for every page (F20); the live platform also ships an XML sitemap and structured data
+  const DESCS: Record<string, string> = {
+    home: 'centre.lede', about: 'aboutPage.lede', workshops: 'workshopsPage.lede', facilities: 'facilities.lede', circular: 'circularPage.lede',
+    impact: 'impactPage.lede', innovation: 'innovationPage.lede', media: 'media.lede', market: 'marketPage.lede', donate: 'donatePage.lede',
+    training: 'trainingPage.lede', entrepreneurs: 'entrepreneursPage.lede', faq: 'faqPage.lede', contact: 'contactPage.lede', privacy: 'privacyPage.lede',
+  }
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (!meta) {
+    meta = document.createElement('meta')
+    meta.name = 'description'
+    document.head.appendChild(meta)
+  }
+  meta.content = t(DESCS[name] ?? 'footer.about')
 })

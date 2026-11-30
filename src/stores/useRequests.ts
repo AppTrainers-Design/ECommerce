@@ -3,7 +3,9 @@ import type { MaterialKey } from '@/data/materials'
 import type { CartLine } from './useCart'
 import type { FacilityKey } from '@/data/facilities'
 import type { WorkshopKey } from '@/data/workshops'
-import { useAudit } from './useAudit'
+import { useAudit, type Actor } from './useAudit'
+import { useNotifications } from './useNotifications'
+import { useCart } from './useCart'
 
 /** Reference numbers read like the ones the platform will issue: CCEC-ORD-2026-1207. */
 export const makeRef = (kind: string, n: number, year = new Date().getFullYear()) =>
@@ -31,6 +33,13 @@ export interface Order {
   customer: { name: string; phone: string; email: string }
   status: OrderStatus
   history: { status: OrderStatus; at: string }[]
+  /** a discount code applied at checkout, and what it took off */
+  promo?: string
+  discount?: number
+  /** set when the customer or operator cancels before preparation starts */
+  cancelled?: string
+  /** a return asked for after delivery */
+  ret?: { status: 'requested' | 'approved' | 'rejected'; reason: string; at: string }
   /** sample record seeded for the admin demo; never listed as the visitor's own */
   seed?: boolean
 }
@@ -44,6 +53,7 @@ export function useOrders() {
     const status: OrderStatus = 'placed'
     orders.value.push({ ...order, ref, createdAt: stamp(), paid: false, status, history: [{ status, at: stamp() }] })
     useAudit().log('public', 'orderPlaced', ref)
+    useNotifications().notify(ref, 'orderPlaced', {}, order.customer.email ? 'email' : 'sms')
     return ref
   }
   const find = (ref: string) => orders.value.find((o) => o.ref === ref)
@@ -62,13 +72,42 @@ export function useOrders() {
     const o = find(ref)
     if (!o) return
     const next = ORDER_FLOW[ORDER_FLOW.indexOf(o.status) + 1]
-    if (!next) return
+    if (!next || o.cancelled) return
     o.status = next
     o.history.push({ status: next, at: stamp() })
     if (next === 'completed' && o.payment === 'cod') o.paid = true
     useAudit().log(by === 'public' ? 'system' : by, 'orderStatus', ref, next)
+    if (!o.seed) {
+      const label = next === 'ready' ? (o.fulfilment === 'delivery' ? 'order.outDelivery' : 'order.readyPickup') : `order.${next}`
+      useNotifications().notify(ref, 'orderStatus', { status: label })
+    }
   }
-  return { orders, place, find, markPaid, setPayment, advance }
+  /** Cancelling is open until preparation starts; the pieces go back on sale. */
+  const canCancel = (o: Order) => !o.cancelled && (o.status === 'placed' || o.status === 'confirmed')
+  function cancel(ref: string, by: 'public' | 'operator' = 'public') {
+    const o = find(ref)
+    if (!o || !canCancel(o)) return
+    o.cancelled = stamp()
+    if (!o.seed) useCart().restock(o.lines)
+    useAudit().log(by, 'orderCancelled', ref)
+    if (!o.seed) useNotifications().notify(ref, 'orderCancelled')
+  }
+  function requestReturn(ref: string, reason: string) {
+    const o = find(ref)
+    if (!o || o.status !== 'completed' || o.ret) return
+    o.ret = { status: 'requested', reason, at: stamp() }
+    useAudit().log('public', 'returnRequested', ref)
+    useNotifications().notify(ref, 'returnRequested')
+  }
+  function decideReturn(ref: string, status: 'approved' | 'rejected', by: 'operator' | 'staff' = 'operator') {
+    const o = find(ref)
+    if (!o?.ret || o.ret.status !== 'requested') return
+    o.ret.status = status
+    if (status === 'approved' && !o.seed) useCart().restock(o.lines)
+    useAudit().log(by, status === 'approved' ? 'returnApproved' : 'returnRejected', ref)
+    if (!o.seed) useNotifications().notify(ref, 'returnDecided', { status: status === 'approved' ? 'order.returnApproved' : 'order.returnRejected' })
+  }
+  return { orders, place, find, markPaid, setPayment, advance, canCancel, cancel, requestReturn, decideReturn }
 }
 
 /* ---------------- collection requests ---------------- */
@@ -105,10 +144,11 @@ export function useCollections() {
     collections.value.push({ ...req, ref, createdAt: stamp(), status: 'received', history: [{ status: 'received', at: stamp() }] })
     useAudit().log('public', 'collectionRequested', ref)
     useAudit().log('system', 'appSync', ref)
+    useNotifications().notify(ref, 'collectionReceived')
     return ref
   }
   const find = (ref: string) => collections.value.find((c) => c.ref === ref)
-  function advance(ref: string, patch: Partial<Pick<CollectionRequest, 'date' | 'window' | 'weightKg' | 'workshop'>> = {}, by: 'operator' | 'public' = 'operator') {
+  function advance(ref: string, patch: Partial<Pick<CollectionRequest, 'date' | 'window' | 'weightKg' | 'workshop'>> = {}, by: Actor = 'operator') {
     const c = find(ref)
     if (!c) return
     const next = COLLECTION_FLOW[COLLECTION_FLOW.indexOf(c.status) + 1]
@@ -118,6 +158,7 @@ export function useCollections() {
     c.history.push({ status: next, at: stamp() })
     useAudit().log(by === 'public' ? 'system' : by, 'collectionStatus', ref, next)
     useAudit().log('system', 'appSync', ref)
+    if (!c.seed) useNotifications().notify(ref, 'collectionStatus', { status: `collection.${next}` })
   }
   return { collections, submit, find, advance }
 }
@@ -142,6 +183,7 @@ export function useRegistrations() {
     const ref = makeRef('REG', 88 + registrations.value.length, 2027)
     registrations.value.push({ ...r, ref, at: stamp() })
     useAudit().log('public', 'registered', ref)
+    useNotifications().notify(ref, 'registered')
     return ref
   }
   return { registrations, taken, register }
@@ -170,13 +212,15 @@ export function useBookings() {
     const ref = makeRef('BK', 41 + bookings.value.length, Number(b.date.slice(0, 4)) || undefined)
     bookings.value.push({ ...b, ref, at: stamp(), status: 'pending' })
     useAudit().log('public', 'bookingRequested', ref)
+    useNotifications().notify(ref, 'bookingReceived')
     return ref
   }
-  function decide(ref: string, status: 'confirmed' | 'declined') {
+  function decide(ref: string, status: 'confirmed' | 'declined', by: Actor = 'operator') {
     const b = bookings.value.find((x) => x.ref === ref)
     if (!b) return
     b.status = status
-    useAudit().log('operator', status === 'confirmed' ? 'bookingConfirmed' : 'bookingDeclined', ref)
+    useAudit().log(by, status === 'confirmed' ? 'bookingConfirmed' : 'bookingDeclined', ref)
+    if (!b.seed) useNotifications().notify(ref, 'bookingDecided', { status: `admin.bookings.${status}` })
   }
   return { bookings, submit, decide }
 }
